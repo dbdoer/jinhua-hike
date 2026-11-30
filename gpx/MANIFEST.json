@@ -1,7 +1,7 @@
 {
  "note": "gpx/ 里原始 GPX 文件的字节指纹。任何一项对不上，都意味着「下载原始 GPX」给出去的已经不是上传者导出的那串字节。.gitattributes 里 *.gpx 标了 -text，禁止 git 做行尾转换 —— 别去掉它。用 python tools/check_gpx_manifest.py 校验。",
  "algorithm": "sha256",
- "count": 75,
+ "count": 77,
  "files": [
   {
    "file": "三县第一潭三瀑.gpx",
@@ -81,6 +81,13 @@
    "name": "仰天垄260527"
   },
   {
+   "file": "六洞山越野赛.gpx",
+   "bytes": 160652,
+   "sha256": "bcd2036944e27c83f30ba569957dc319c0aeb81d1e804c8523398237cf7ff965",
+   "track_id": "94329045",
+   "name": "六洞山越野赛"
+  },
+  {
    "file": "兰溪三峰尖.gpx",
    "bytes": 157155,
    "sha256": "cbc148585307df6ce9e66e08b5298833cc35653afdf6dad5b619cb5b210c77ff",
@@ -149,6 +156,13 @@
    "sha256": "f5c9f522648071e50d725cc48d6a2ee1c1fefb84990e7a1822352e0c89ef6e10",
    "track_id": "86662728",
    "name": "华溪森林公园"
+  },
+  {
+   "file": "反穿大慈岩.gpx",
+   "bytes": 182349,
+   "sha256": "8a3a0da87d253d47e5410fe05d623b3a9c17b8b1eb4a3293a1bb03874e2df30b",
+   "track_id": "94416698",
+   "name": "反穿大慈岩"
   },
   {
    "file": "四顾屏260304.gpx",
