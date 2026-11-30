@@ -1,7 +1,7 @@
 {
  "note": "gpx/ 里原始 GPX 文件的字节指纹。任何一项对不上，都意味着「下载原始 GPX」给出去的已经不是上传者导出的那串字节。.gitattributes 里 *.gpx 标了 -text，禁止 git 做行尾转换 —— 别去掉它。用 python tools/check_gpx_manifest.py 校验。",
  "algorithm": "sha256",
- "count": 77,
+ "count": 76,
  "files": [
   {
    "file": "三县第一潭三瀑.gpx",
@@ -485,13 +485,6 @@
    "sha256": "05e677804c9e870d5064e3250fba2e45ddfcf0684b8c70a811602351dc43ee65",
    "track_id": "79710013",
    "name": "2024-11-07 09:00 小冰岛"
-  },
-  {
-   "file": "金华兰溪市六洞山小环线.gpx",
-   "bytes": 156844,
-   "sha256": "f781ecaf76fe7008b27c1f83c27d69c58f285a5dd2e0abe9def6af31864cae8c",
-   "track_id": "88551305",
-   "name": "金华兰溪市六洞山小环线"
   },
   {
    "file": "金华南山四顾屏环线.gpx",
