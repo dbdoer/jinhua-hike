@@ -179,6 +179,43 @@
   },
   {
    "type": "Feature",
+   "id": "lunvhu",
+   "properties": {
+    "id": "lunvhu",
+    "name": "鹿女湖",
+    "kind": "打卡点",
+    "region": "婺城区",
+    "lon": 119.629989,
+    "lat": 29.201488,
+    "coord_src": "Google Earth 手标（WGS-84）",
+    "coord_acc_m": 50,
+    "intro": "金华山上的湖，湖岸一排高大的水杉。十一月下旬起整片转成锈红，配着青绿的湖水和沙滩，身后的金华山则一层黄一层红地往上铺。2026 年 11 月 29 日实地打卡：水杉正红，湖岸边挤满了赶来拍照的人。",
+    "best_from": "11-下",
+    "best_to": "12-中",
+    "season_note": "11 月 29 日水杉已全红，金华山层林尽染，现场打卡的人很多",
+    "verified_at": "2026-11-29",
+    "tags": [
+     "水杉",
+     "湖",
+     "金华山"
+    ],
+    "nav_gcj": {
+     "lon": 119.634685,
+     "lat": 29.198582
+    },
+    "best_i_from": 32,
+    "best_i_to": 34
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.629989,
+     29.201488
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "fukan-jinhua-rescue",
    "properties": {
     "id": "fukan-jinhua-rescue",
