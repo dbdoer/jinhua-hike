@@ -243,8 +243,12 @@ def build(data, out_dir, photos_dir, added=None):
         o.setdefault("tags", [])
         spots.append(o)
 
-    spots.sort(key=lambda x: (x.get("best_i_from") if x.get("best_i_from") is not None else 999,
-                              x.get("name") or ""))
+    # 列表顺序 = 最近加的排最前。原先按「最佳观赏期的旬」排（谁先到季节谁在前），
+    # 结果是刚加的那个点沉在中段，卡片上那枚 NEW 徽标白挂了 —— 站主 2026-12-02 让改成倒序。
+    # added_at 缺失（没有 git 历史）排最后：算不出来不等于它是最新的。
+    # 两趟稳定排序：先按名字给同日期的点一个确定次序，再按日期倒序。
+    spots.sort(key=lambda x: x.get("name") or "")
+    spots.sort(key=lambda x: x.get("added_at") or "", reverse=True)
     os.makedirs(out_dir, exist_ok=True)
 
     payload = {"schema": 1, "count": len(spots), "updated": data.get("updated"), "spots": spots}

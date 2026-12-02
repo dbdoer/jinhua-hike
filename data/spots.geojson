@@ -3,144 +3,77 @@
  "features": [
   {
    "type": "Feature",
-   "id": "shuimen-pubu",
+   "id": "lunvhu",
    "properties": {
-    "id": "shuimen-pubu",
-    "name": "水门瀑布",
+    "id": "lunvhu",
+    "name": "鹿女湖",
     "kind": "打卡点",
     "region": "婺城区",
-    "lon": 119.426532,
-    "lat": 28.836895,
+    "lon": 119.629989,
+    "lat": 29.201488,
     "coord_src": "Google Earth 手标（WGS-84）",
     "coord_acc_m": 50,
-    "intro": "上南坑村西南约 1.1 km 处的溪谷瀑布，大雨后水量最足、最壮观。",
-    "access": "",
-    "best_from": "6-中",
-    "best_to": "9-上",
+    "intro": "金华山上的湖，湖岸一排高大的水杉。十一月下旬起整片转成锈红，配着青绿的湖水和沙滩，身后的金华山则一层黄一层红地往上铺。2026 年 11 月 29 日实地打卡：水杉正红，湖岸边挤满了赶来拍照的人。",
+    "access": "自驾直接导航「鹿女湖」，湖边有多个停车场，停车一天 10 元；公交乘 Y5 路支线，从金华市区出发，在鹿田水库站下车即可。",
+    "best_from": "11-下",
+    "best_to": "12-中",
+    "season_note": "11 月 29 日水杉已全红，金华山层林尽染，现场打卡的人很多",
+    "verified_at": "2026-11-29",
     "tags": [
-     "瀑布"
+     "水杉",
+     "湖",
+     "金华山"
     ],
     "nav_gcj": {
-     "lon": 119.431674,
-     "lat": 28.834034
+     "lon": 119.634685,
+     "lat": 29.198582
     },
-    "best_i_from": 16,
-    "best_i_to": 24,
-    "added_at": "2026-09-21"
+    "best_i_from": 32,
+    "best_i_to": 34,
+    "added_at": "2026-12-01"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     119.426532,
-     28.836895
+     119.629989,
+     29.201488
     ]
    }
   },
   {
    "type": "Feature",
-   "id": "gudu-luwei",
+   "id": "wuyi-jinjiaoyi",
    "properties": {
-    "id": "gudu-luwei",
-    "name": "古渡公园芦苇",
+    "id": "wuyi-jinjiaoyi",
+    "name": "武义金交椅",
     "kind": "打卡点",
-    "region": "婺城区",
-    "lon": 119.665189,
-    "lat": 29.102117,
+    "region": "武义县",
+    "lon": 119.654681,
+    "lat": 28.801088,
     "coord_src": "Google Earth 手标（WGS-84）",
     "coord_acc_m": 50,
-    "intro": "古渡公园里沿石板步道的一带芦苇。9 月中旬起抽穗，穗子米白偏浅黄、成片连到步道边，能一直看到 10 月底。2026 年 9 月 26 日实拍时已经抽齐了。",
-    "access": "",
-    "best_from": "9-中",
-    "best_to": "10-下",
-    "verified_at": "2026-09-26",
+    "intro": "武义丹霞地貌丰富，这里是极其罕见的弧形丹霞赤崖，当地人称「金交椅」：三个不同方向的断崖合围，在风化水蚀作用下形成一个近乎完美的弧形。崖下是茶园和几间老屋。2026 年 11 月 22 日实地打卡。",
+    "access": "导航到马鞍坛脚",
+    "best_note": "四季皆宜",
+    "verified_at": "2026-11-22",
     "tags": [
-     "芦苇"
+     "丹霞",
+     "赤崖",
+     "茶园"
     ],
     "nav_gcj": {
-     "lon": 119.669921,
-     "lat": 29.099191
+     "lon": 119.659373,
+     "lat": 28.797906
     },
-    "best_i_from": 25,
-    "best_i_to": 29,
-    "added_at": "2026-09-29"
+    "best_i_from": null,
+    "best_i_to": null,
+    "added_at": "2026-11-24"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     119.665189,
-     29.102117
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "hehua",
-   "properties": {
-    "id": "hehua",
-    "name": "荷花",
-    "kind": "打卡点",
-    "region": "婺城区",
-    "lon": 119.664675,
-    "lat": 29.08746,
-    "coord_src": "Google Earth 手标（WGS-84）",
-    "coord_acc_m": 50,
-    "intro": "花开得晚。2026 年 9 月 24 日早上实拍时，节气已过秋分，这一片荷花仍开得正艳。",
-    "access": "",
-    "best_from": "9-下",
-    "best_to": "10-上",
-    "verified_at": "2026-09-24",
-    "tags": [
-     "荷花"
-    ],
-    "nav_gcj": {
-     "lon": 119.669405,
-     "lat": 29.084522
-    },
-    "best_i_from": 26,
-    "best_i_to": 27,
-    "added_at": "2026-09-24"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     119.664675,
-     29.08746
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "guolilong-fendai",
-   "properties": {
-    "id": "guolilong-fendai",
-    "name": "郭力垄水库粉黛",
-    "kind": "打卡点",
-    "region": "婺城区",
-    "lon": 119.521105,
-    "lat": 29.07557,
-    "coord_src": "Google Earth 手标（WGS-84）",
-    "coord_acc_m": 50,
-    "intro": "郭力垄水库边坡地上的一片粉黛乱子草。9 月下旬花穗转粉、连片成雾，能一直看到 10 月上旬。2026 年 9 月 28 日实拍时已进入成片盛花。",
-    "access": "",
-    "best_from": "9-下",
-    "best_to": "10-上",
-    "verified_at": "2026-09-28",
-    "tags": [
-     "粉黛乱子草"
-    ],
-    "nav_gcj": {
-     "lon": 119.525964,
-     "lat": 29.072666
-    },
-    "best_i_from": 26,
-    "best_i_to": 27,
-    "added_at": "2026-09-28"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     119.521105,
-     29.07557
+     119.654681,
+     28.801088
     ]
    }
   },
@@ -184,73 +117,37 @@
   },
   {
    "type": "Feature",
-   "id": "lunvhu",
+   "id": "longzhou-sai",
    "properties": {
-    "id": "lunvhu",
-    "name": "鹿女湖",
+    "id": "longzhou-sai",
+    "name": "龙舟邀请赛举办点",
     "kind": "打卡点",
     "region": "婺城区",
-    "lon": 119.629989,
-    "lat": 29.201488,
+    "lon": 119.652248,
+    "lat": 29.096578,
     "coord_src": "Google Earth 手标（WGS-84）",
     "coord_acc_m": 50,
-    "intro": "金华山上的湖，湖岸一排高大的水杉。十一月下旬起整片转成锈红，配着青绿的湖水和沙滩，身后的金华山则一层黄一层红地往上铺。2026 年 11 月 29 日实地打卡：水杉正红，湖岸边挤满了赶来拍照的人。",
-    "access": "自驾直接导航「鹿女湖」，湖边有多个停车场，停车一天 10 元；公交乘 Y5 路支线，从金华市区出发，在鹿田水库站下车即可。",
-    "best_from": "11-下",
-    "best_to": "12-中",
-    "season_note": "11 月 29 日水杉已全红，金华山层林尽染，现场打卡的人很多",
-    "verified_at": "2026-11-29",
+    "intro": "2026 年 10 月 18 日，金华市第十届龙舟邀请赛在此举行：早上 8 点开始，11 点 30 结束。起点水域四条龙舟按序候发。",
+    "access": "",
+    "best_note": "赛事期间最热闹，平日就是一段开阔江面",
+    "verified_at": "2026-10-18",
     "tags": [
-     "水杉",
-     "湖",
-     "金华山"
+     "龙舟",
+     "赛事"
     ],
     "nav_gcj": {
-     "lon": 119.634685,
-     "lat": 29.198582
-    },
-    "best_i_from": 32,
-    "best_i_to": 34,
-    "added_at": "2026-12-01"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     119.629989,
-     29.201488
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "fukan-jinhua-rescue",
-   "properties": {
-    "id": "fukan-jinhua-rescue",
-    "name": "俯瞰金华被救援点",
-    "kind": "打卡点",
-    "region": "兰溪市",
-    "lon": 119.657999,
-    "lat": 29.240739,
-    "coord_src": "Google Earth 手标（WGS-84）",
-    "coord_acc_m": 50,
-    "intro": "2026年9月6日，俯瞰金华北山十小时历险记被救援地点",
-    "access": "",
-    "best_note": "四季皆宜",
-    "verified_at": "2026-09-06",
-    "tags": [],
-    "nav_gcj": {
-     "lon": 119.662732,
-     "lat": 29.237906
+     "lon": 119.656961,
+     "lat": 29.093624
     },
     "best_i_from": null,
     "best_i_to": null,
-    "added_at": "2026-09-21"
+    "added_at": "2026-10-19"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     119.657999,
-     29.240739
+     119.652248,
+     29.096578
     ]
    }
   },
@@ -292,38 +189,109 @@
   },
   {
    "type": "Feature",
-   "id": "wuyi-jinjiaoyi",
+   "id": "gudu-luwei",
    "properties": {
-    "id": "wuyi-jinjiaoyi",
-    "name": "武义金交椅",
+    "id": "gudu-luwei",
+    "name": "古渡公园芦苇",
     "kind": "打卡点",
-    "region": "武义县",
-    "lon": 119.654681,
-    "lat": 28.801088,
+    "region": "婺城区",
+    "lon": 119.665189,
+    "lat": 29.102117,
     "coord_src": "Google Earth 手标（WGS-84）",
     "coord_acc_m": 50,
-    "intro": "武义丹霞地貌丰富，这里是极其罕见的弧形丹霞赤崖，当地人称「金交椅」：三个不同方向的断崖合围，在风化水蚀作用下形成一个近乎完美的弧形。崖下是茶园和几间老屋。2026 年 11 月 22 日实地打卡。",
-    "access": "导航到马鞍坛脚",
-    "best_note": "四季皆宜",
-    "verified_at": "2026-11-22",
+    "intro": "古渡公园里沿石板步道的一带芦苇。9 月中旬起抽穗，穗子米白偏浅黄、成片连到步道边，能一直看到 10 月底。2026 年 9 月 26 日实拍时已经抽齐了。",
+    "access": "",
+    "best_from": "9-中",
+    "best_to": "10-下",
+    "verified_at": "2026-09-26",
     "tags": [
-     "丹霞",
-     "赤崖",
-     "茶园"
+     "芦苇"
     ],
     "nav_gcj": {
-     "lon": 119.659373,
-     "lat": 28.797906
+     "lon": 119.669921,
+     "lat": 29.099191
     },
-    "best_i_from": null,
-    "best_i_to": null,
-    "added_at": "2026-11-24"
+    "best_i_from": 25,
+    "best_i_to": 29,
+    "added_at": "2026-09-29"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     119.654681,
-     28.801088
+     119.665189,
+     29.102117
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "guolilong-fendai",
+   "properties": {
+    "id": "guolilong-fendai",
+    "name": "郭力垄水库粉黛",
+    "kind": "打卡点",
+    "region": "婺城区",
+    "lon": 119.521105,
+    "lat": 29.07557,
+    "coord_src": "Google Earth 手标（WGS-84）",
+    "coord_acc_m": 50,
+    "intro": "郭力垄水库边坡地上的一片粉黛乱子草。9 月下旬花穗转粉、连片成雾，能一直看到 10 月上旬。2026 年 9 月 28 日实拍时已进入成片盛花。",
+    "access": "",
+    "best_from": "9-下",
+    "best_to": "10-上",
+    "verified_at": "2026-09-28",
+    "tags": [
+     "粉黛乱子草"
+    ],
+    "nav_gcj": {
+     "lon": 119.525964,
+     "lat": 29.072666
+    },
+    "best_i_from": 26,
+    "best_i_to": 27,
+    "added_at": "2026-09-28"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.521105,
+     29.07557
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hehua",
+   "properties": {
+    "id": "hehua",
+    "name": "荷花",
+    "kind": "打卡点",
+    "region": "婺城区",
+    "lon": 119.664675,
+    "lat": 29.08746,
+    "coord_src": "Google Earth 手标（WGS-84）",
+    "coord_acc_m": 50,
+    "intro": "花开得晚。2026 年 9 月 24 日早上实拍时，节气已过秋分，这一片荷花仍开得正艳。",
+    "access": "",
+    "best_from": "9-下",
+    "best_to": "10-上",
+    "verified_at": "2026-09-24",
+    "tags": [
+     "荷花"
+    ],
+    "nav_gcj": {
+     "lon": 119.669405,
+     "lat": 29.084522
+    },
+    "best_i_from": 26,
+    "best_i_to": 27,
+    "added_at": "2026-09-24"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.664675,
+     29.08746
     ]
    }
   },
@@ -363,37 +331,69 @@
   },
   {
    "type": "Feature",
-   "id": "longzhou-sai",
+   "id": "fukan-jinhua-rescue",
    "properties": {
-    "id": "longzhou-sai",
-    "name": "龙舟邀请赛举办点",
+    "id": "fukan-jinhua-rescue",
+    "name": "俯瞰金华被救援点",
     "kind": "打卡点",
-    "region": "婺城区",
-    "lon": 119.652248,
-    "lat": 29.096578,
+    "region": "兰溪市",
+    "lon": 119.657999,
+    "lat": 29.240739,
     "coord_src": "Google Earth 手标（WGS-84）",
     "coord_acc_m": 50,
-    "intro": "2026 年 10 月 18 日，金华市第十届龙舟邀请赛在此举行：早上 8 点开始，11 点 30 结束。起点水域四条龙舟按序候发。",
+    "intro": "2026年9月6日，俯瞰金华北山十小时历险记被救援地点",
     "access": "",
-    "best_note": "赛事期间最热闹，平日就是一段开阔江面",
-    "verified_at": "2026-10-18",
-    "tags": [
-     "龙舟",
-     "赛事"
-    ],
+    "best_note": "四季皆宜",
+    "verified_at": "2026-09-06",
+    "tags": [],
     "nav_gcj": {
-     "lon": 119.656961,
-     "lat": 29.093624
+     "lon": 119.662732,
+     "lat": 29.237906
     },
     "best_i_from": null,
     "best_i_to": null,
-    "added_at": "2026-10-19"
+    "added_at": "2026-09-21"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     119.652248,
-     29.096578
+     119.657999,
+     29.240739
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "shuimen-pubu",
+   "properties": {
+    "id": "shuimen-pubu",
+    "name": "水门瀑布",
+    "kind": "打卡点",
+    "region": "婺城区",
+    "lon": 119.426532,
+    "lat": 28.836895,
+    "coord_src": "Google Earth 手标（WGS-84）",
+    "coord_acc_m": 50,
+    "intro": "上南坑村西南约 1.1 km 处的溪谷瀑布，大雨后水量最足、最壮观。",
+    "access": "",
+    "best_from": "6-中",
+    "best_to": "9-上",
+    "tags": [
+     "瀑布"
+    ],
+    "nav_gcj": {
+     "lon": 119.431674,
+     "lat": 28.834034
+    },
+    "best_i_from": 16,
+    "best_i_to": 24,
+    "added_at": "2026-09-21"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.426532,
+     28.836895
     ]
    }
   }
