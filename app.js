@@ -36,6 +36,10 @@ const JINHUA = {
    「打卡点」就是这么挑出来的（色相 142°，落在油菜花 85° 与瀑布 193° 之间那个 108° 空档）。 */
 const SPOT_COLOR = '#15803d';
 const KIND_COLOR = { '打卡点': SPOT_COLOR };
+/* 「新」标记的时长。基准是 data/spots.js 里的 added_at（构建期从 git 首次提交取到的日期），
+   前端拿今天减它现算 —— 不烧死布尔值，否则「新」会永远新下去，还得有人记得回来关。
+   常量必须声明在文件上方：模块初始化时 refresh() -> renderList() -> spotCardHTML() 就会读它。 */
+const NEW_DAYS = 30;
 const spots = ((window.SPOT_DATA || {}).spots || []).slice();
 
 /* 站根。点位照片的路径（p.src）是相对**站根**存的（`spots/photos/…`），而子目录
@@ -772,7 +776,7 @@ function spotCardHTML(s) {
   const season = seasonText(s);
   if (season) tags.push(`<span class="tag t-season">${esc(season)}</span>`);
   return `<div class="card spot ${state.spotSel === s.id ? 'on' : ''}" data-spot="${esc(s.id)}">
-      <h3><i class="kdot" style="background:${c}"></i>${esc(s.name)}<span class="badge" style="background:${c}">${esc(s.kind)}</span></h3>
+      <h3><i class="kdot" style="background:${c}"></i>${esc(s.name)}<span class="badge" style="background:${c}">${esc(s.kind)}</span>${isNew(s) ? '<span class="badge new">NEW</span>' : ''}</h3>
       <div class="meta">
         <span>${esc(s.region || '区域未知')}</span>
         <span>本站实地打点</span>
@@ -1131,6 +1135,19 @@ document.addEventListener('click', e => {
 
 /* 「11-中」-> 从 1 月起算的旬序号（1 月上旬 = 0）。构建期已经算好 best_i_*，
    前端不重算一遍，免得同一个字段出现两套口径。 */
+/* 这条点位算不算「最近添加」。算不出来（没有 added_at）就当不是新的 ——
+   宁可少一枚标记，也不要给一条半年前的点位挂个 NEW。 */
+function isNew(s) {
+  if (!s || !s.added_at) return false;
+  const t = Date.parse(s.added_at + 'T00:00:00');
+  if (!isFinite(t)) return false;
+  /* 按「日历天」比，不按毫秒比：算毫秒的话，昨天零点前加的点位到今晚 20 点已经
+     超过 30×24 小时，第 30 天当天就不亮了 —— 人说的「30 天」不是那个意思。 */
+  const d0 = new Date();
+  d0.setHours(0, 0, 0, 0);
+  return Math.round((d0 - t) / 86400000) <= NEW_DAYS;
+}
+
 function todaySeg(d) {
   return d.getMonth() * 3 + (d.getDate() <= 10 ? 0 : d.getDate() <= 20 ? 1 : 2);
 }
@@ -1220,7 +1237,7 @@ function renderSpotDetail(s) {
     `<button data-share="1">分享链接</button>`,
   ];
   document.getElementById('detail').innerHTML = `
-    <h2>${esc(s.name)}${s.example ? '<span class="badge ex">示例</span>' : ''}</h2>
+    <h2>${esc(s.name)}${isNew(s) ? '<span class="badge new" title="最近 ' + NEW_DAYS + ' 天内新增">NEW</span>' : ''}${s.example ? '<span class="badge ex">示例</span>' : ''}</h2>
     <div class="sub">${esc(s.kind)} · ${esc(s.region || '区域未知')} · 本站实地打点</div>
 
     ${season ? `<div class="season">${esc(season)}</div>` : ''}
@@ -1727,5 +1744,7 @@ function toast(msg) {
   tt = setTimeout(() => { el.hidden = true; }, 3600);
 }
 // map 得用 getter：这个对象是脚本末尾求值的，那时 map 还是 null，写死就永远是 null
+/* isNew / NEW_DAYS 也挂出来：验「新」标记只能靠自测（真等 30 天不现实），
+   探针要能在页面里直接调它，顺便能核对阈值。 */
 window.__hike = { state, get routes() { return routes; }, get spots() { return spots; },
-  filtered, select, selectSpot, get map() { return map; } };
+  filtered, select, selectSpot, isNew, NEW_DAYS, get map() { return map; } };

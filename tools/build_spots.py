@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -191,7 +192,40 @@ def validate(data, photos_dir):
     return err, warn
 
 
-def build(data, out_dir, photos_dir):
+def added_dates(src_file):
+    """每个点位「第一次进仓库」的日期（YYYY-MM-DD），从 git 历史里取。
+
+    为什么不让人手填：加了点忘填、或者把打卡日期当添加日期填进去，都会立刻
+    失真，而且从产物上看不出来。`git log -S '"id": "<id>"' -- spots/spots.json`
+    找的是这条 id 第一次出现在源文件里的那次提交，是硬证据，谁都能自己复核。
+
+    取不到（没有 git：把仓库打成 zip 交给别人跑、或 history 被截断）就返回空表，
+    产物里 added_at 为 null，前端不亮 NEW —— 宁可不显示，也不编一个日期。
+    """
+    out = {}
+    try:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=ROOT,
+                              capture_output=True, text=True, timeout=15)
+        if root.returncode != 0:
+            return out
+        repo = root.stdout.strip()
+        rel = os.path.relpath(src_file, repo).replace("\\", "/")
+        with open(src_file, encoding="utf-8") as fp:
+            ids = [s.get("id") for s in (json.load(fp).get("spots") or []) if s.get("id")]
+        for sid in ids:
+            r = subprocess.run(["git", "log", "--format=%ad", "--date=short",
+                                "-S", '"id": "%s"' % sid, "--", rel],
+                               cwd=repo, capture_output=True, text=True, timeout=30)
+            dates = [d for d in r.stdout.split() if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)]
+            if dates:
+                out[sid] = min(dates)
+    except Exception:  # noqa: BLE001  git 不在、超时、路径怪 —— 一律当「没有历史」，不拦构建
+        return out
+    return out
+
+
+def build(data, out_dir, photos_dir, added=None):
+    added = added or {}
     spots = []
     for s in data["spots"]:
         o = dict(s)
@@ -203,6 +237,9 @@ def build(data, out_dir, photos_dir):
         o["best_i_from"] = seg_index(s.get("best_from"))
         o["best_i_to"] = seg_index(s.get("best_to"))
         o["photos"] = [dict(p, src="spots/photos/" + p["file"]) for p in (s.get("photos") or [])]
+        # 「新」标记的基准：这条 id 第一次进仓库的日期。前端拿今天减它，超过
+        # NEW_DAYS 就不亮了 —— 布尔值别在这里烧死，否则「新」会永远新下去。
+        o["added_at"] = added.get(s["id"])
         o.setdefault("tags", [])
         spots.append(o)
 
@@ -258,7 +295,12 @@ def main():
         print("\n%d 个点位，校验通过（未写产物）。" % n)
         return 0
 
-    payload = build(data, args.out, photos_dir)
+    added = added_dates(src_file)
+    missing = [s.get("id") for s in (data.get("spots") or []) if not added.get(s.get("id"))]
+    if missing:
+        print("  提醒  取不到首次提交日期（没有 git 历史？）：%s —— 这些点位不会亮 NEW 标记"
+              % "、".join(missing))
+    payload = build(data, args.out, photos_dir, added)
     print("\n生成 %d 个点位 -> data/spots.js / data/spots.geojson" % payload["count"])
     by_kind = {}
     for s in payload["spots"]:

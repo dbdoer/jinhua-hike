@@ -205,6 +205,10 @@ button.primary:hover{background:#047857}
 .season{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;
   padding:7px 10px;font-size:12.5px;margin:10px 0 12px}
 .badge.ex{background:#0f172a;margin-left:7px;font-size:10.5px;vertical-align:2px}
+/* 「最近添加」的标记。跟难度那三色不是一个语义层（那是线、这是时间），所以用一点暖红、
+   字号再小一号、字距拉开，看着像邮票不像按钮。margin-left 同 .ex，两个并排也不挤。 */
+.badge.new{background:#dc2626;margin-left:7px;font-size:9.5px;letter-spacing:.09em;
+  padding:1px 6px;vertical-align:2px;font-weight:600}
 
 /* ---------- 图例 / 提示 ---------- */
 .legend{
