@@ -1,7 +1,7 @@
 {
  "note": "gpx/ 里原始 GPX 文件的字节指纹。任何一项对不上，都意味着「下载原始 GPX」给出去的已经不是上传者导出的那串字节。.gitattributes 里 *.gpx 标了 -text，禁止 git 做行尾转换 —— 别去掉它。用 python tools/check_gpx_manifest.py 校验。",
  "algorithm": "sha256",
- "count": 76,
+ "count": 77,
  "files": [
   {
    "file": "三县第一潭三瀑.gpx",
@@ -534,6 +534,13 @@
    "sha256": "03b60e11c4fe8eb2c174d4dafeeacbc3bb67d152118211b5939f002b96a44fc6",
    "track_id": "83107473",
    "name": "龙头眼睛260427"
+  },
+  {
+   "file": "龙潭里大寒尖.gpx",
+   "bytes": 177496,
+   "sha256": "01c6a4a8010d70ea073da93ed2f75f2a73907f7842296fc9b8b3764d6004ff6f",
+   "track_id": "94573369",
+   "name": "龙潭里大寒尖"
   }
  ]
 }
