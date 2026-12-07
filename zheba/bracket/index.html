@@ -6,88 +6,128 @@
 <title>浙BA 十六强 · 对阵模拟器</title>
 <style>
 :root{
-  --bg:#1a0d14; --bg2:#24121c; --card:#2b1620; --line:#5a2a3a;
-  --ink:#f3e6ea; --sub:#c39cab; --gold:#e8b64c; --gold2:#f7d98a;
-  --win:#3f7a52; --win2:#54a86c; --red:#c8414f; --blue:#3a6ea5;
+  --ink:#eef4ff; --sub:#9db3cf; --line:#2b4a72;
+  --card1:#16304f; --card2:#0d1f37;
+  --cyan:#5ff0ff; --gold:#e8b64c; --gold2:#ffe9a8;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 18%,#3a1a26 0%,var(--bg) 58%);
-  color:var(--ink);font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
-  -webkit-font-smoothing:antialiased}
-a{color:var(--gold2)}
-header{padding:22px 20px 10px;text-align:center}
-h1{margin:0;font-size:24px;letter-spacing:2px;
+html,body{margin:0}
+body{
+  font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+  color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(circle at 50% 24%,#4a1b28 0%,#2a0f1b 38%,#140a11 100%);
+  min-height:100vh;
+}
+header{padding:18px 20px 4px;text-align:center;position:relative;z-index:6}
+h1{margin:0;font-size:23px;letter-spacing:3px;font-weight:800;
+  background:linear-gradient(180deg,#fff 10%,var(--gold) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--sub);font-size:12.5px;margin-top:7px}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 0}
+button{cursor:pointer;font:inherit;font-size:13px;padding:7px 15px;border-radius:9px;
+  border:1px solid #4a3a2a;background:linear-gradient(180deg,#2c1a24,#1d1119);
+  color:#e8dcc8;transition:.15s}
+button:hover{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 14px rgba(232,182,76,.25)}
+button.primary{background:linear-gradient(180deg,#8f3149,#5d1f30);border-color:#b0506c;color:#ffeef2}
+
+/* ---------- 画布 ---------- */
+.stage{overflow-x:auto;overflow-y:hidden;padding:4px 10px 0;position:relative;z-index:1}
+.scaler{width:1280px;transform-origin:top left}
+.board{position:relative;width:1280px;height:620px}
+#links{position:absolute;left:0;top:0;width:1280px;height:620px;z-index:1;overflow:visible}
+.trophy{position:absolute;left:520px;top:8px;width:240px;height:206px;z-index:2;
+  filter:drop-shadow(0 0 20px rgba(232,182,76,.26))}
+.fintitle{position:absolute;left:520px;top:216px;width:240px;text-align:center;z-index:3;
+  font-size:15px;letter-spacing:5px;font-weight:800;
   background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;
   background-clip:text;color:transparent}
-.sub{color:var(--sub);font-size:12.5px;margin-top:6px}
-.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
-button{cursor:pointer;font:inherit;font-size:13px;padding:7px 14px;border-radius:8px;
-  border:1px solid var(--line);background:#331a25;color:var(--ink)}
-button:hover{border-color:var(--gold);color:var(--gold2)}
-button.primary{background:linear-gradient(180deg,#8a2f45,#5e1f30);border-color:#a4405a}
-.bracket{display:flex;align-items:stretch;gap:0;padding:18px 12px 8px;
-  overflow-x:auto;min-height:640px}
-.side{display:flex;gap:0;flex:1;min-width:0}
-.side.right{flex-direction:row-reverse}
-.round{display:flex;flex-direction:column;justify-content:space-around;
-  padding:0 10px;min-width:172px}
-.round.r16{justify-content:space-around}
-.match{background:linear-gradient(180deg,var(--card),#22121a);border:1px solid var(--line);
-  border-radius:10px;overflow:hidden;margin:5px 0;position:relative}
-.match.live{border-color:var(--gold)}
-.slot{display:flex;align-items:center;gap:8px;padding:7px 9px;cursor:pointer;
-  border-bottom:1px solid #3a1f2b;transition:background .12s}
-.slot:last-child{border-bottom:0}
-.slot:hover{background:#3a1e2a}
-.slot .seed{font-size:10.5px;color:var(--sub);min-width:26px;font-weight:700}
-.slot .nm{flex:1;font-size:14px;font-weight:600;white-space:nowrap}
-.slot .rec{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
-.slot.win{background:linear-gradient(90deg,rgba(84,168,108,.28),transparent)}
-.slot.win .nm{color:#8fd8a4}
-.slot.out{opacity:.38}
-.slot.empty{color:#6b4a58;font-size:12.5px;cursor:default;font-style:italic}
-.slot.empty:hover{background:none}
-.vs{font-size:10px;color:var(--sub);background:#1c0f16;padding:3px 9px;display:flex;
-  justify-content:space-between;align-items:center;border-bottom:1px solid #3a1f2b}
-.vs button{font-size:10.5px;padding:2px 8px;border-radius:5px;background:#2a1620}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-width:220px;padding:0 8px}
-.trophy{font-size:54px;filter:drop-shadow(0 0 18px rgba(232,182,76,.55))}
-.finalbox{margin-top:8px;width:100%}
-.champ{margin-top:12px;text-align:center;font-size:15px;font-weight:700;color:var(--gold2);
-  min-height:22px}
-.zone{font-size:11px;color:var(--sub);letter-spacing:2px;text-align:center;
-  padding:2px 0 4px;border-bottom:1px dashed #4a2333;margin-bottom:2px}
-.zone b{color:var(--gold)}
-.wrap{display:flex;flex-direction:column}
-.pair{margin:9px 0}
-.pairlabel{font-size:10.5px;color:var(--sub);margin:0 0 3px 3px}
-.panel{max-width:820px;margin:10px auto 0;padding:0 20px 40px}
-.panel .card{background:#26131c;border:1px solid var(--line);border-radius:12px;
-  padding:14px 18px;font-size:13.5px;line-height:1.85}
-.panel h3{margin:0 0 8px;font-size:14px;color:var(--gold2)}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
-th,td{padding:5px 8px;border-bottom:1px solid #3a1f2b;text-align:left}
+
+/* ---------- 队伍框 ---------- */
+.bx{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;
+  padding:0 9px;border-radius:9px;cursor:pointer;
+  background:linear-gradient(180deg,var(--card1),var(--card2));
+  border:1px solid var(--line);color:#dce8f8;
+  box-shadow:0 2px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(120,180,255,.09);
+  transition:border-color .18s, box-shadow .18s, transform .18s;
+  user-select:none;overflow:hidden}
+.bx:hover{border-color:#5f9fe0;transform:translateY(-1px);
+  box-shadow:0 4px 16px rgba(30,110,200,.35), inset 0 1px 0 rgba(120,180,255,.2)}
+.bx.empty{cursor:default;background:linear-gradient(180deg,#131b28,#0c121c);
+  border-style:dashed;border-color:#243549;box-shadow:none}
+.bx.empty:hover{transform:none;border-color:#2c4258}
+.bx.empty .nm{color:#4d6a8a;font-style:italic;font-weight:500;font-size:12.5px}
+.bx .em{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-size:12.5px;font-weight:800;color:#2a1a03;
+  background:radial-gradient(circle at 34% 30%,#ffe9a8,#d9a334 62%,#8a5a12);
+  border:1px solid #f0cf85;box-shadow:0 0 8px rgba(232,182,76,.38)}
+.bx.empty .em{background:#1b2634;border-color:#2b3d52;box-shadow:none}
+.bx .tx{flex:1 1 auto;min-width:0;line-height:1.16;overflow:hidden}
+.bx .nm{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.bx .tag{display:block;font-size:10px;color:#7f9bbd;margin-top:1px;white-space:nowrap}
+.bx .rc{flex:0 0 auto;font-size:11.5px;color:#9fb8d6;font-variant-numeric:tabular-nums}
+.bx.small .em{width:21px;height:21px;font-size:11px}
+.bx.small .nm{font-size:13px}
+.bx.small .tag{display:none}
+/* 判胜 */
+.bx.win{border-color:#5bd68f;background:linear-gradient(180deg,#154a34,#0d2d20);
+  box-shadow:0 0 16px rgba(70,210,140,.38), inset 0 1px 0 rgba(120,255,190,.16)}
+.bx.win .em{background:radial-gradient(circle at 34% 30%,#d8fff0,#48c98a 60%,#1c6b45);
+  border-color:#8ff0c0;box-shadow:0 0 10px rgba(80,220,150,.5);color:#06251a}
+.bx.win .nm{color:#bdffd8}
+/* 判负 */
+.bx.lose{opacity:.4;filter:saturate(.45)}
+/* 冠军框 */
+.bx.champ{border-color:var(--gold);background:linear-gradient(180deg,#5a3a10,#2b1a05);
+  box-shadow:0 0 22px rgba(232,182,76,.42)}
+.bx.champ .nm{color:var(--gold2);font-size:15px}
+.bx.champ.win{box-shadow:0 0 30px rgba(232,182,76,.7)}
+.bx.champ.win .nm{color:#fff8dc}
+@keyframes pop{0%{transform:scale(.9);opacity:.2}62%{transform:scale(1.045)}100%{transform:scale(1);opacity:1}}
+.bx.pop{animation:pop .34s cubic-bezier(.3,1.4,.5,1)}
+
+/* ---------- 连线 ---------- */
+#links path{fill:none;stroke:#dff3ff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-opacity:.34;filter:url(#glow);
+  transition:stroke-dashoffset .42s cubic-bezier(.4,0,.2,1), stroke-opacity .3s ease, stroke .3s ease;
+  shape-rendering:geometricPrecision}
+#links path.on{stroke-opacity:.62}
+#links path.on.hot{stroke:var(--cyan);stroke-width:3;stroke-opacity:1}
+/* 电流依次流过：上榜 → 竖线 → 进胜者框 */
+#links path[data-role="vg"]{transition-delay:.09s}
+#links path[data-role="tr"]{transition-delay:.2s}
+#links path.on.dim{stroke:#94a6bb;stroke-opacity:.6}
+#links circle.dot{fill:var(--cyan);opacity:0;transition:opacity .3s ease .1s}
+#links circle.dot.on{opacity:1;filter:url(#glow)}
+#links circle.dot.hot{fill:#fff;r:4.4}
+
+/* ---------- VS 行 ---------- */
+.vsrow{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:#7f9bbd;cursor:pointer;border-radius:6px;transition:.15s;user-select:none}
+.vsrow:hover{color:var(--cyan);background:rgba(95,240,255,.06)}
+
+/* ---------- 数据面板 ---------- */
+.panel{max-width:880px;margin:4px auto 0;padding:0 20px 40px;position:relative;z-index:5}
+.card{background:rgba(13,22,36,.9);border:1px solid #2b4a72;border-radius:13px;
+  padding:15px 20px;font-size:13.5px;line-height:1.85}
+.card h3{margin:0 0 9px;font-size:14.5px;color:var(--gold2)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0}
+th,td{padding:5px 9px;border-bottom:1px solid #25384f;text-align:left}
 th{color:var(--sub);font-weight:600;font-size:12px}
 td.n{text-align:right;font-variant-numeric:tabular-nums}
-.adv{color:#8fd8a4}.dis{color:#e0899a}
-footer{max-width:860px;margin:26px auto 40px;padding:0 20px;color:var(--sub);
-  font-size:12px;line-height:1.9}
-footer b{color:var(--ink)}
-@media(max-width:900px){
-  .bracket{flex-direction:column;min-height:0}
-  .side,.side.right{flex-direction:column}
-  .round{min-width:0;flex-direction:row;flex-wrap:wrap;gap:8px;padding:8px 0}
-  .round .match{flex:1 1 240px}
-  .center{min-width:0;padding:14px 0}
-  .trophy{font-size:40px}
-}
+.adv{color:#7ce8a4;font-weight:700}
+.dis{color:#e0899a}
+footer{max-width:900px;margin:22px auto 44px;padding:0 22px;color:#8fa6c2;
+  font-size:12px;line-height:1.95;position:relative;z-index:5}
+footer b{color:#d9e6f5}
+.hint{display:none;text-align:center;color:#8fa6c2;font-size:11.5px;padding:2px 0 0}
+@media(max-width:700px){h1{font-size:18px}.sub{font-size:11.5px}.hint{display:block}}
 </style>
 </head>
 <body>
 <header>
-  <h1>浙BA 十六强 · 对阵模拟器</h1>
-  <div class="sub">点队伍即判该场胜负，下一轮自动跟着变。数据更新至 <span id="upd"></span></div>
+  <h1>浙BA · 十六强对阵</h1>
+  <div class="sub">点队伍＝判它赢这一场，胜者落进右侧胜者框，连线跟着长出来。数据更新至 <span id="upd"></span></div>
   <div class="bar">
     <button id="btnReset">一键复位</button>
     <button id="btnPic" class="primary">复原图中那份结果</button>
@@ -96,205 +136,397 @@ footer b{color:var(--ink)}
   </div>
 </header>
 
-<div class="bracket" id="br"></div>
+<div class="stage" id="stage">
+  <div class="scaler" id="scaler">
+    <div class="board" id="board">
+      <svg id="links" viewBox="0 0 1280 620" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- 注意：线段是零厚度的横线/竖线，包围盒有一边为 0。
+               滤镜若用默认的 objectBoundingBox，滤镜区域会塌成 0，整条线渲染不出来。
+               必须走 userSpaceOnUse，并按画布给够范围。 -->
+          <filter id="glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1400" height="720">
+            <feGaussianBlur stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8a5a12"/><stop offset=".26" stop-color="#f6d98a"/>
+            <stop offset=".5" stop-color="#fff8dc"/><stop offset=".74" stop-color="#e0ab3e"/>
+            <stop offset="1" stop-color="#7a4d0e"/>
+          </linearGradient>
+          <linearGradient id="goldv" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e8b64c"/>
+            <stop offset="1" stop-color="#8a5a12"/>
+          </linearGradient>
+          <radialGradient id="halo">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity=".30"/>
+            <stop offset=".66" stop-color="#ffb84a" stop-opacity=".07"/>
+            <stop offset="1" stop-color="#ffb84a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g id="lines"></g>
+        <g id="dots"></g>
+      </svg>
+
+      <svg class="trophy" viewBox="0 0 240 206" width="240" height="206" aria-label="浙BA 总决赛奖杯">
+        <circle cx="120" cy="104" r="104" fill="url(#halo)"/>
+        <g fill="none" stroke="#e8b64c" stroke-width="1">
+          <circle cx="120" cy="102" r="92" stroke-opacity=".2"/>
+          <circle cx="120" cy="102" r="76" stroke-opacity=".2"/>
+          <circle cx="120" cy="102" r="60" stroke-opacity=".12" stroke-dasharray="3 7"/>
+        </g>
+        <g fill="url(#gold)" stroke="#6d4409" stroke-width=".8" stroke-linejoin="round">
+          <path d="M120 128 C99 100 94 68 100 30 C110 62 116 92 122 124 Z"/>
+          <path d="M120 128 C113 92 115 54 120 14 C125 54 127 92 120 128 Z"/>
+          <path d="M120 128 C141 100 146 68 140 30 C130 62 124 92 118 124 Z"/>
+        </g>
+        <circle cx="120" cy="16" r="9.5" fill="url(#goldv)" stroke="#6d4409" stroke-width=".8"/>
+        <path d="M117 120 C112 92 113 58 118 26" fill="none" stroke="#fffbe8"
+              stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M105 126 C111 136 107 143 103 152 L137 152 C133 143 129 136 135 126 Z"
+              fill="url(#gold)" stroke="#6d4409" stroke-width=".8"/>
+        <path d="M74 196 L86 152 L154 152 L166 196 Z" fill="#150f16"
+              stroke="#3a2a20" stroke-width="1"/>
+        <path d="M74 196 L86 152 L154 152 L166 196 Z" fill="none"
+              stroke="#e8b64c" stroke-opacity=".45"/>
+        <path d="M74 196 L166 196" stroke="#e8b64c" stroke-opacity=".6" stroke-width="1.6"/>
+        <rect x="94" y="159" width="52" height="19" rx="2.5" fill="url(#goldv)"/>
+        <text x="120" y="173.5" text-anchor="middle" font-size="12" font-weight="800"
+              fill="#2a1508" font-family="Microsoft YaHei,sans-serif">浙BA</text>
+      </svg>
+      <div class="fintitle">浙BA 总决赛</div>
+    </div>
+  </div>
+</div>
+<div class="hint">← 左右滑动看完整对阵 →</div>
 
 <div class="panel">
   <div class="card" id="detail">
-    <h3>怎么看</h3>
-    <p>这是一张空盘，没有任何预设结果。点队伍名字＝判它赢这一场，点另一队＝改判，再点一次同一队＝取消。上一轮的结果会自动带到下一轮的框里；改了上游，下游跟着清空。冠军出来后亮在中间的奖杯下面。</p>
+    <h3>怎么玩</h3>
+    <p>这是一张空盘，没有任何预设结果。点队伍名＝判它赢这一场，胜者立刻落进右侧胜者框，连线从框边长出来；点另一队＝改判；再点同一队＝取消。改了上游，跟它冲突的下游会自动清掉，不会留下「上面换了人、下面还是旧赢家」这种脏账。</p>
+    <p>每场两个框中间那条「VS · 双队数据」可以点开，比较两队小组赛战绩、胜率、场均得失分与净胜，占优的一项标绿。</p>
   </div>
 </div>
 
 <footer>
-  <p><b>赛制</b>：小组赛各组前 4 名进 16 强，按图中分区分为 E/F/G/H 四区，区内 1v4、2v3；各区出 1 队进四强，左右半区各一场半决赛，中间决赛。</p>
-  <p><b>队名与战绩</b>来自 <a href="../">小组赛积分榜</a>（数据抓自浙BA官方赛果）。分区与种子位照图复刻；各队小组名次以官方积分榜为准。</p>
-  <p><b>模拟器</b>不改任何数据，只在本页记你点的结果；刷新即回到未选状态。「复原图中那份结果」是把那张截图里跑到一半的盘面照抄回来，纯粹用来对照，不代表真实赛况。「按实力跑 2000 次」是拿小组赛净胜分做权重随机模拟，用来估夺冠概率，不是官方结论。</p>
+  <p><b>赛制</b>：小组赛各组前 4 名进 16 强，按图中分区分为 E/F/G/H 四区，区内 1v4、2v3；各区出 1 队进四强，左右半区各一场半决赛，中间总决赛。</p>
+  <p><b>队名与战绩</b>来自 <a href="../" style="color:#8fd8ff">小组赛积分榜</a>（抓自浙BA官方赛果）。分区与种子位照图复刻，各队小组名次以官方积分榜为准。</p>
+  <p><b>模拟器</b>不改任何数据，只在本页记你点的结果；刷新即回到未选状态。「复原图中那份结果」是把那张截图里跑到一半的盘面照抄回来，纯作对照，不代表真实赛况。</p>
+  <p><b>2000 次模拟</b>拿小组赛净胜分与胜负差做权重随机跑出来，用来看概率量级，不是预测，也不是官方结论。</p>
 </footer>
 
 <script>
-const DATA = {"seeds": {"E1": {"team": "台州", "group": "A", "rank": 1, "w": 9, "l": 3, "ppg": 85.1, "papg": 70.8, "seed": "E1"}, "E2": {"team": "宁海", "group": "C", "rank": 2, "w": 9, "l": 3, "ppg": 83.5, "papg": 82.1, "seed": "E2"}, "E3": {"team": "安吉", "group": "A", "rank": 3, "w": 7, "l": 5, "ppg": 76.1, "papg": 76.9, "seed": "E3"}, "E4": {"team": "义乌", "group": "D", "rank": 4, "w": 6, "l": 6, "ppg": 73.2, "papg": 72.3, "seed": "E4"}, "F1": {"team": "温州", "group": "C", "rank": 1, "w": 9, "l": 3, "ppg": 95.7, "papg": 75.6, "seed": "F1"}, "F2": {"team": "瑞安", "group": "B", "rank": 2, "w": 9, "l": 3, "ppg": 79.8, "papg": 74.4, "seed": "F2"}, "F3": {"team": "诸暨", "group": "C", "rank": 3, "w": 8, "l": 4, "ppg": 84.2, "papg": 79.3, "seed": "F3"}, "F4": {"team": "江山", "group": "A", "rank": 4, "w": 6, "l": 6, "ppg": 74.0, "papg": 72.0, "seed": "F4"}, "G1": {"team": "永康", "group": "B", "rank": 1, "w": 9, "l": 3, "ppg": 84.5, "papg": 74.3, "seed": "G1"}, "G2": {"team": "富阳", "group": "D", "rank": 2, "w": 9, "l": 3, "ppg": 77.4, "papg": 71.0, "seed": "G2"}, "G3": {"team": "丽水", "group": "B", "rank": 3, "w": 9, "l": 3, "ppg": 80.2, "papg": 69.4, "seed": "G3"}, "G4": {"team": "金华", "group": "C", "rank": 4, "w": 8, "l": 4, "ppg": 78.8, "papg": 75.5, "seed": "G4"}, "H1": {"team": "苍南", "group": "D", "rank": 1, "w": 10, "l": 2, "ppg": 83.8, "papg": 71.8, "seed": "H1"}, "H2": {"team": "杭州", "group": "A", "rank": 2, "w": 9, "l": 3, "ppg": 80.8, "papg": 69.6, "seed": "H2"}, "H3": {"team": "宁波", "group": "D", "rank": 3, "w": 6, "l": 6, "ppg": 76.2, "papg": 76.9, "seed": "H3"}, "H4": {"team": "临海", "group": "B", "rank": 4, "w": 7, "l": 5, "ppg": 82.3, "papg": 73.0, "seed": "H4"}}, "matches": [{"id": "E-a", "a": "E1", "b": "E4"}, {"id": "E-b", "a": "E2", "b": "E3"}, {"id": "F-a", "a": "F1", "b": "F4"}, {"id": "F-b", "a": "F2", "b": "F3"}, {"id": "G-a", "a": "G1", "b": "G4"}, {"id": "G-b", "a": "G2", "b": "G3"}, {"id": "H-a", "a": "H1", "b": "H4"}, {"id": "H-b", "a": "H2", "b": "H3"}, {"id": "E-c", "a": "WE-a", "b": "WE-b"}, {"id": "F-c", "a": "WF-a", "b": "WF-b"}, {"id": "G-c", "a": "WG-a", "b": "WG-b"}, {"id": "H-c", "a": "WH-a", "b": "WH-b"}, {"id": "SF1", "a": "WE-c", "b": "WF-c"}, {"id": "SF2", "a": "WG-c", "b": "WH-c"}, {"id": "F", "a": "WSF1", "b": "WSF2"}], "picture": {"E-a": "E1", "E-b": "E2", "E-c": "E1", "F-a": "F1", "F-b": "F2", "F-c": "F1", "G-a": "G1", "G-b": "G2", "G-c": "G2", "H-a": "H1", "H-b": "H2", "H-c": "H1", "SF1": "F1", "SF2": "H1", "F": "F1"}, "updated_at": "2026-11-14"};
-const SEEDS = DATA.seeds, MS = DATA.matches;
-const $ = (s) => document.querySelector(s);
+const DATA = {"seeds": {"E1": {"team": "台州", "group": "A", "rank": 1, "w": 9, "l": 3, "ppg": 85.1, "papg": 70.8, "seed": "E1"}, "E2": {"team": "宁海", "group": "C", "rank": 2, "w": 9, "l": 3, "ppg": 83.5, "papg": 82.1, "seed": "E2"}, "E3": {"team": "安吉", "group": "A", "rank": 3, "w": 7, "l": 5, "ppg": 76.1, "papg": 76.9, "seed": "E3"}, "E4": {"team": "义乌", "group": "D", "rank": 4, "w": 6, "l": 6, "ppg": 73.2, "papg": 72.3, "seed": "E4"}, "F1": {"team": "温州", "group": "C", "rank": 1, "w": 9, "l": 3, "ppg": 95.7, "papg": 75.6, "seed": "F1"}, "F2": {"team": "瑞安", "group": "B", "rank": 2, "w": 9, "l": 3, "ppg": 79.8, "papg": 74.4, "seed": "F2"}, "F3": {"team": "诸暨", "group": "C", "rank": 3, "w": 8, "l": 4, "ppg": 84.2, "papg": 79.3, "seed": "F3"}, "F4": {"team": "江山", "group": "A", "rank": 4, "w": 6, "l": 6, "ppg": 74.0, "papg": 72.0, "seed": "F4"}, "G1": {"team": "永康", "group": "B", "rank": 1, "w": 9, "l": 3, "ppg": 84.5, "papg": 74.3, "seed": "G1"}, "G2": {"team": "富阳", "group": "D", "rank": 2, "w": 9, "l": 3, "ppg": 77.4, "papg": 71.0, "seed": "G2"}, "G3": {"team": "丽水", "group": "B", "rank": 3, "w": 9, "l": 3, "ppg": 80.2, "papg": 69.4, "seed": "G3"}, "G4": {"team": "金华", "group": "C", "rank": 4, "w": 8, "l": 4, "ppg": 78.8, "papg": 75.5, "seed": "G4"}, "H1": {"team": "苍南", "group": "D", "rank": 1, "w": 10, "l": 2, "ppg": 83.8, "papg": 71.8, "seed": "H1"}, "H2": {"team": "杭州", "group": "A", "rank": 2, "w": 9, "l": 3, "ppg": 80.8, "papg": 69.6, "seed": "H2"}, "H3": {"team": "宁波", "group": "D", "rank": 3, "w": 6, "l": 6, "ppg": 76.2, "papg": 76.9, "seed": "H3"}, "H4": {"team": "临海", "group": "B", "rank": 4, "w": 7, "l": 5, "ppg": 82.3, "papg": 73.0, "seed": "H4"}}, "boxes": [{"k": "E1", "x": 10, "y": 26, "w": 185, "h": 46, "kind": "seed"}, {"k": "E4", "x": 10, "y": 100, "w": 185, "h": 46, "kind": "seed"}, {"k": "E2", "x": 10, "y": 170, "w": 185, "h": 46, "kind": "seed"}, {"k": "E3", "x": 10, "y": 244, "w": 185, "h": 46, "kind": "seed"}, {"k": "E-a-w", "x": 225, "y": 65, "w": 118, "h": 42, "kind": "win"}, {"k": "E-b-w", "x": 225, "y": 209, "w": 118, "h": 42, "kind": "win"}, {"k": "E-c", "x": 372, "y": 137, "w": 118, "h": 42, "kind": "win"}, {"k": "H1", "x": 1085, "y": 26, "w": 185, "h": 46, "kind": "seed"}, {"k": "H4", "x": 1085, "y": 100, "w": 185, "h": 46, "kind": "seed"}, {"k": "H2", "x": 1085, "y": 170, "w": 185, "h": 46, "kind": "seed"}, {"k": "H3", "x": 1085, "y": 244, "w": 185, "h": 46, "kind": "seed"}, {"k": "H-a-w", "x": 937, "y": 65, "w": 118, "h": 42, "kind": "win"}, {"k": "H-b-w", "x": 937, "y": 209, "w": 118, "h": 42, "kind": "win"}, {"k": "H-c", "x": 790, "y": 137, "w": 118, "h": 42, "kind": "win"}, {"k": "F1", "x": 10, "y": 340, "w": 185, "h": 46, "kind": "seed"}, {"k": "F4", "x": 10, "y": 414, "w": 185, "h": 46, "kind": "seed"}, {"k": "F2", "x": 10, "y": 484, "w": 185, "h": 46, "kind": "seed"}, {"k": "F3", "x": 10, "y": 558, "w": 185, "h": 46, "kind": "seed"}, {"k": "F-a-w", "x": 225, "y": 379, "w": 118, "h": 42, "kind": "win"}, {"k": "F-b-w", "x": 225, "y": 523, "w": 118, "h": 42, "kind": "win"}, {"k": "F-c", "x": 372, "y": 451, "w": 118, "h": 42, "kind": "win"}, {"k": "G1", "x": 1085, "y": 340, "w": 185, "h": 46, "kind": "seed"}, {"k": "G4", "x": 1085, "y": 414, "w": 185, "h": 46, "kind": "seed"}, {"k": "G2", "x": 1085, "y": 484, "w": 185, "h": 46, "kind": "seed"}, {"k": "G3", "x": 1085, "y": 558, "w": 185, "h": 46, "kind": "seed"}, {"k": "G-a-w", "x": 937, "y": 379, "w": 118, "h": 42, "kind": "win"}, {"k": "G-b-w", "x": 937, "y": 523, "w": 118, "h": 42, "kind": "win"}, {"k": "G-c", "x": 790, "y": 451, "w": 118, "h": 42, "kind": "win"}, {"k": "FIN-L", "x": 505, "y": 290, "w": 130, "h": 50, "kind": "fin"}, {"k": "FIN-R", "x": 645, "y": 290, "w": 130, "h": 50, "kind": "fin"}, {"k": "CHP", "x": 575, "y": 395, "w": 130, "h": 50, "kind": "champ"}], "matches": [{"id": "E-a", "a": "E1", "b": "E4", "out": "E-a-w"}, {"id": "E-b", "a": "E2", "b": "E3", "out": "E-b-w"}, {"id": "E-c", "a": "E-a-w", "b": "E-b-w", "out": "E-c"}, {"id": "F-a", "a": "F1", "b": "F4", "out": "F-a-w"}, {"id": "F-b", "a": "F2", "b": "F3", "out": "F-b-w"}, {"id": "F-c", "a": "F-a-w", "b": "F-b-w", "out": "F-c"}, {"id": "SF-L", "a": "E-c", "b": "F-c", "out": "FIN-L"}, {"id": "H-a", "a": "H1", "b": "H4", "out": "H-a-w"}, {"id": "H-b", "a": "H2", "b": "H3", "out": "H-b-w"}, {"id": "H-c", "a": "H-a-w", "b": "H-b-w", "out": "H-c"}, {"id": "G-a", "a": "G1", "b": "G4", "out": "G-a-w"}, {"id": "G-b", "a": "G2", "b": "G3", "out": "G-b-w"}, {"id": "G-c", "a": "G-a-w", "b": "G-b-w", "out": "G-c"}, {"id": "SF-R", "a": "H-c", "b": "G-c", "out": "FIN-R"}, {"id": "FIN", "a": "FIN-L", "b": "FIN-R", "out": "CHP"}], "picture": {"E-a": "E1", "E-b": "E2", "E-c": "E1", "F-a": "F1", "F-b": "F2", "F-c": "F1", "G-a": "G1", "G-b": "G2", "G-c": "G2", "H-a": "H1", "H-b": "H2", "H-c": "H1", "SF-L": "F1", "SF-R": "H1", "FIN": "F1"}, "w": 1280, "updated_at": "2026-11-14"};
+const SEEDS = DATA.seeds, MATCHES = DATA.matches, W = DATA.w;
 document.getElementById('upd').textContent = DATA.updated_at || '';
 
-/* ---- 状态：每场胜者选的哪个种子位 ---- */
-let pick = {};                 // matchId -> seedLabel
+const BOX = {};
+DATA.boxes.forEach(b => BOX[b.k] = b);
+const M = {};
+MATCHES.forEach(m => M[m.id] = m);
+// 框 → 它是哪一场的候选（点击用）
+const BELONG = {};
+MATCHES.forEach(m => { BELONG[m.a] = {m: m.id}; BELONG[m.b] = {m: m.id}; });
+// 胜者框 → 由哪一场决定
+const SRC = {};
+MATCHES.forEach(m => SRC[m.out] = m.id);
 
-const M = {};                  // matchId -> {id,a,b}
-MS.forEach(m => M[m.id] = m);
+let pick = {};        // matchId -> seed label
+let prevSeen = {};    // 上轮渲染各框里的队伍，用来判断「新落位」
 
-/* 一场比赛的左/右两侧当前是谁（可能还没定） */
-function sideOf(matchId, side) {
-  const m = M[matchId];
-  const ref = side === 'a' ? m.a : m.b;
-  if (ref[0] === 'W') return pick[ref.slice(1)] || null;   // 上游胜者
-  return ref;                                              // 固定种子位
+function occ(key) {
+  if (SEEDS[key]) return key;            // 种子位固定
+  const src = SRC[key];
+  return src ? (pick[src] || null) : null;
 }
-function winnerOf(matchId) { return pick[matchId] || null; }
-
-/* 上游变了就清掉下游 */
-function clearDownstream(matchId) {
-  for (const m of MS) {
-    if ((m.a === 'W' + matchId || m.b === 'W' + matchId) && pick[m.id]) {
-      delete pick[m.id];
-      clearDownstream(m.id);
-    }
+function cands(mid) {
+  const m = M[mid];
+  return [occ(m.a), occ(m.b)].filter(Boolean);
+}
+function revalidate() {
+  for (const m of MATCHES) {             // MATCHES 已是拓扑序
+    if (!pick[m.id]) continue;
+    if (!cands(m.id).includes(pick[m.id])) delete pick[m.id];
   }
 }
 
-function choose(matchId, seed) {
-  if (pick[matchId] === seed) { delete pick[matchId]; } else { pick[matchId] = seed; }
-  clearDownstream(matchId);
+/* ---------- 连线（只建一次，动画切 class） ---------- */
+const LINE = [];
+function segEl(x1, y1, x2, y2) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + y2);
+  document.getElementById('lines').appendChild(p);
+  return p;
+}
+function dotEl(x, y) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('class', 'dot');
+  c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3.6);
+  document.getElementById('dots').appendChild(c);
+  return c;
+}
+
+function buildLinks() {
+  for (const m of MATCHES) {
+    const A = BOX[m.a], B = BOX[m.b], T = BOX[m.out];
+    if (!A || !B || !T) continue;
+    const ya = A.y + A.h / 2, yb = B.y + B.h / 2, yt = T.y + T.h / 2;
+    const rightward = T.x > A.x;
+    const xa = rightward ? A.x + A.w : A.x;      // 源框出线边
+    const xb = rightward ? B.x + B.w : B.x;
+    const xt = rightward ? T.x : T.x + T.w;      // 目标框入线边
+    // 决赛 → 冠军：目标在正下方，走竖线
+    const vertical = T.y > A.y + A.h && Math.abs(yt - ya) > 30;
+    const ymid = (ya + yb) / 2;
+
+    let xm, segs;
+    if (vertical) {
+      xm = (xa + xb) / 2;
+      segs = [
+        {role: 's1', d: [xa, ya, xm, ya]},
+        {role: 's2', d: [xb, yb, xm, yb]}
+      ];
+      if (Math.abs(ya - yb) > 1) segs.push({role: 'vg', d: [xm, ya, xm, yb]});
+      segs.push({role: 'tr', d: [xm, ymid, xm, T.y]});
+    } else {
+      xm = (xa + xt) / 2;
+      segs = [
+        {role: 's1', d: [xa, ya, xm, ya]},
+        {role: 's2', d: [xb, yb, xm, yb]}
+      ];
+      if (Math.abs(ya - yb) > 1) segs.push({role: 'vg', d: [xm, ya, xm, yb]});
+      segs.push({role: 'tr', d: [xm, ymid, xt, ymid]});
+    }
+    const grp = {mid: m.id, segs: [], dot: dotEl(xm, ymid)};
+    for (const s of segs) {
+      const el = segEl(s.d[0], s.d[1], s.d[2], s.d[3]);
+      const len = el.getTotalLength();
+      el.dataset.len = len;
+      el.style.strokeDasharray = len + ' ' + len;
+      el.style.strokeDashoffset = len;        // 先藏起来，判定后长出来
+      el.dataset.role = s.role;
+      grp.segs.push(el);
+    }
+    LINE.push(grp);
+  }
+}
+
+/* ---------- 队伍框 ---------- */
+function buildBoxes() {
+  const board = document.getElementById('board');
+  for (const b of DATA.boxes) {
+    const el = document.createElement('div');
+    el.className = 'bx' + (b.kind === 'seed' ? '' : ' small') + (b.kind === 'champ' ? ' champ' : '');
+    el.style.left = b.x + 'px'; el.style.top = b.y + 'px';
+    el.style.width = b.w + 'px'; el.style.height = b.h + 'px';
+    el.dataset.k = b.k;
+    el.innerHTML = '<span class="em"></span><span class="tx"><span class="nm"></span><span class="tag"></span></span><span class="rc"></span>';
+    el.addEventListener('click', () => tap(b.k));
+    board.appendChild(el);
+  }
+}
+
+function tap(key) {
+  const t = occ(key);
+  const bl = BELONG[key];
+  if (!t || !bl) return;
+  if (pick[bl.m] === t) delete pick[bl.m];
+  else pick[bl.m] = t;
+  revalidate();
   render();
 }
 
-/* ---- 渲染一个对阵框 ---- */
-function slotHtml(matchId, side) {
-  const seed = sideOf(matchId, side);
-  const m = M[matchId];
-  if (!seed) return `<div class="slot empty" data-m="${matchId}" data-side="${side}">待定</div>`;
-  const t = SEEDS[seed];
-  const win = pick[matchId] === seed;
-  const lose = pick[matchId] && pick[matchId] !== seed;
-  const cls = 'slot' + (win ? ' win' : '') + (lose ? ' out' : '');
-  const rec = t ? `${t.w}-${t.l}` : '';
-  const nm = t ? t.team.replace(/队$/, '') + '队' : seed;
-  return `<div class="${cls}" data-m="${matchId}" data-side="${side}" data-seed="${seed}">
-      <span class="seed">${seed}</span><span class="nm">${nm}</span><span class="rec">${rec}</span>
-    </div>`;
-}
-
-function matchHtml(matchId, tag) {
-  const live = pick[matchId] ? ' live' : '';
-  return `<div class="match${live}" id="m-${matchId}">
-      <div class="vs"><span>${tag || matchId}</span><button data-info="${matchId}">双队数据</button></div>
-      ${slotHtml(matchId, 'a')}${slotHtml(matchId, 'b')}
-    </div>`;
-}
-
-function zoneHtml(g) {
-  const pair1 = g + '-a', pair2 = g + '-b', fin = g + '-c';
-  return `<div class="pair">
-      <div class="zone"><b>${g} 区</b></div>
-      ${matchHtml(pair1, '1 v 4')}
-      ${matchHtml(pair2, '2 v 3')}
-      <div class="pairlabel">区决赛 → 四强</div>
-      ${matchHtml(fin, '区决赛')}
-    </div>`;
-}
-
+/* ---------- 渲染 ---------- */
 function render() {
-  const champ = winnerOf('F');
-  $('#br').innerHTML = `
-    <div class="side left">
-      <div class="round r16"><div class="wrap">${zoneHtml('E')}</div><div class="wrap">${zoneHtml('F')}</div></div>
-      <div class="round r8">${matchHtml('SF1', '左半区半决赛')}</div>
-    </div>
-    <div class="center">
-      <div class="trophy">🏆</div>
-      <div class="finalbox">${matchHtml('F', '总决赛')}</div>
-      <div class="champ">${champ ? '冠军：' + SEEDS[champ].team : ''}</div>
-    </div>
-    <div class="side right">
-      <div class="round r16"><div class="wrap">${zoneHtml('H')}</div><div class="wrap">${zoneHtml('G')}</div></div>
-      <div class="round r8">${matchHtml('SF2', '右半区半决赛')}</div>
-    </div>`;
+  const seenNow = {};
+  for (const b of DATA.boxes) {
+    const el = document.querySelector('.bx[data-k="' + b.k + '"]');
+    if (!el) continue;
+    const t = occ(b.k);
+    const s = t ? SEEDS[t] : null;
+    const nm = el.querySelector('.nm'), tg = el.querySelector('.tag'),
+          rc = el.querySelector('.rc'), em = el.querySelector('.em');
+    const small = b.kind !== 'seed';
+
+    if (!s) {
+      el.classList.add('empty');
+      em.textContent = ''; nm.textContent = '待定'; tg.textContent = ''; rc.textContent = '';
+    } else {
+      el.classList.remove('empty');
+      em.textContent = s.team.replace(/队$/, '').charAt(0);
+      nm.textContent = s.team;
+      tg.textContent = small ? '' : (s.group + '组·第' + s.rank);
+      rc.textContent = small ? (s.w + '-' + s.l) : (s.w + '-' + s.l);
+    }
+
+    el.classList.remove('win', 'lose');
+    const bl = BELONG[b.k];
+    if (!small && bl && pick[bl.m]) {
+      el.classList.add(pick[bl.m] === t ? 'win' : 'lose');
+    }
+    if (small && SRC[b.k] && pick[SRC[b.k]]) el.classList.add('win');
+
+    if (t && prevSeen[b.k] !== t) {
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+    seenNow[b.k] = t;
+  }
+  prevSeen = seenNow;
+
+  for (const g of LINE) {
+    const m = M[g.mid];
+    const a = occ(m.a), b = occ(m.b), w = pick[m.id];
+    const bothIn = !!a && !!b, hasWin = !!w;
+    for (const el of g.segs) {
+      const role = el.dataset.role;
+      const on = role === 'tr' ? hasWin : bothIn;
+      el.classList.toggle('on', on);
+      el.style.strokeDashoffset = on ? 0 : el.dataset.len;
+      if (on && (role === 's1' || role === 's2')) {
+        const mine = role === 's1' ? a : b;
+        el.classList.toggle('hot', hasWin && mine === w);
+        el.classList.toggle('dim', hasWin && mine !== w);
+      } else if (on) {
+        el.classList.toggle('hot', hasWin);
+        el.classList.remove('dim');
+      } else {
+        el.classList.remove('hot', 'dim');
+      }
+    }
+    g.dot.classList.toggle('on', bothIn);
+    g.dot.classList.toggle('hot', !!w);
+  }
 }
 
-/* ---- 交互 ---- */
-document.addEventListener('click', (ev) => {
-  const slot = ev.target.closest('.slot');
-  if (slot && !slot.classList.contains('empty')) {
-    choose(slot.dataset.m, slot.dataset.seed); return;
-  }
-  const info = ev.target.closest('[data-info]');
-  if (info) { showInfo(info.dataset.info); }
-});
-
-/* ---- 双队数据 ---- */
+/* ---------- 面板 ---------- */
+const $ = s => document.querySelector(s);
 function pct(t) { const n = t.w + t.l; return n ? Math.round(100 * t.w / n) : 0; }
 function diff(t) { return (t.ppg != null && t.papg != null) ? +(t.ppg - t.papg).toFixed(1) : null; }
 
-function showInfo(matchId) {
-  const a = sideOf(matchId, 'a'), b = sideOf(matchId, 'b');
+function buildInfoRows() {
+  for (const m of MATCHES) {
+    const A = BOX[m.a], B = BOX[m.b];
+    if (!A || !B) continue;
+    const el = document.createElement('div');
+    el.className = 'vsrow';
+    const side = Math.abs(A.y - B.y) < 1;      // 左右并排（总决赛）
+    if (side) {
+      const x0 = Math.min(A.x, B.x), x1 = Math.max(A.x + A.w, B.x + B.w);
+      el.style.left = x0 + 'px';
+      el.style.width = (x1 - x0) + 'px';
+      el.style.top = (A.y - 21) + 'px';
+      el.style.height = '17px';
+    } else {
+      const gapTop = A.y + A.h, gap = B.y - gapTop;
+      const h = Math.min(20, Math.max(14, gap - 2));
+      el.style.left = A.x + 'px';
+      el.style.width = A.w + 'px';
+      el.style.top = (gapTop + Math.max(0, (gap - h) / 2)) + 'px';
+      el.style.height = h + 'px';
+    }
+    el.textContent = 'VS · 双队数据';
+    el.addEventListener('click', e => { e.stopPropagation(); showInfo(m.id); });
+    document.getElementById('board').appendChild(el);
+  }
+}
+
+function showInfo(mid) {
+  const m = M[mid];
+  const a = occ(m.a), b = occ(m.b);
   const box = $('#detail');
   if (!a || !b) {
-    box.innerHTML = '<h3>双队数据</h3><p>这场两边还没定下来（上游比赛没打完），先把它前面的比赛点出来。</p>';
-    box.scrollIntoView({behavior:'smooth', block:'center'}); return;
+    box.innerHTML = '<h3>双队数据</h3><p>这场两边还没定下来（上游没打完），先把它前面的比赛点出来。</p>';
+    box.scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
   }
   const A = SEEDS[a], B = SEEDS[b];
-  const row = (k, va, vb, better) => {
-    const ca = better === 'a' ? 'adv' : (better === 'b' ? 'dis' : '');
-    const cb = better === 'b' ? 'adv' : (better === 'a' ? 'dis' : '');
-    return `<tr><td>${k}</td><td class="n ${ca}">${va}</td><td class="n ${cb}">${vb}</td></tr>`;
-  };
-  const pickBetter = (va, vb) => (va > vb ? 'a' : (vb > va ? 'b' : ''));
   const da = diff(A), db = diff(B);
+  const better = (va, vb) => (va > vb ? 'a' : (vb > va ? 'b' : ''));
+  const row = (k, va, vb, bt) => {
+    const ca = bt === 'a' ? 'adv' : (bt === 'b' ? 'dis' : '');
+    const cb = bt === 'b' ? 'adv' : (bt === 'a' ? 'dis' : '');
+    return '<tr><td>' + k + '</td><td class="n ' + ca + '">' + va +
+           '</td><td class="n ' + cb + '">' + vb + '</td></tr>';
+  };
   let rows = '';
-  rows += row('小组赛战绩', `${A.w}-${A.l}`, `${B.w}-${B.l}`, pickBetter(A.w, B.w));
-  rows += row('胜率', pct(A) + '%', pct(B) + '%', pickBetter(pct(A), pct(B)));
-  if (A.ppg != null && B.ppg != null) {
-    rows += row('场均得分', A.ppg, B.ppg, pickBetter(A.ppg, B.ppg));
-    rows += row('场均失分', A.papg, B.papg, pickBetter(B.papg, A.papg)); // 失分少者优
-    rows += row('场均净胜', (da > 0 ? '+' : '') + da, (db > 0 ? '+' : '') + db, pickBetter(da, db));
+  rows += row('小组赛战绩', A.w + '-' + A.l, B.w + '-' + B.l, better(A.w, B.w));
+  rows += row('胜率', pct(A) + '%', pct(B) + '%', better(pct(A), pct(B)));
+  if (da !== null && db !== null) {
+    rows += row('场均得分', A.ppg, B.ppg, better(A.ppg, B.ppg));
+    rows += row('场均失分', A.papg, B.papg, better(B.papg, A.papg));
+    rows += row('场均净胜', (da > 0 ? '+' : '') + da, (db > 0 ? '+' : '') + db, better(da, db));
   }
-  rows += row('小组名次', A.group + '组第' + A.rank, B.group + '组第' + B.rank, pickBetter(A.rank * -1, B.rank * -1));
+  rows += row('小组名次', A.group + '组第' + A.rank, B.group + '组第' + B.rank, better(-A.rank, -B.rank));
 
   const pros = [];
-  if (A.w !== B.w) pros.push(`<b>${(A.w > B.w ? A : B).team}</b> 多赢 ${Math.abs(A.w - B.w)} 场`);
-  if (da != null && db != null && da !== db) pros.push(`<b>${(da > db ? A : B).team}</b> 场均净胜多 ${Math.abs(da - db).toFixed(1)} 分`);
-  if (A.rank !== B.rank) pros.push(`<b>${(A.rank < B.rank ? A : B).team}</b> 小组名次更靠前（${(A.rank < B.rank ? A : B).group}组第${Math.min(A.rank, B.rank)} 对 第${Math.max(A.rank, B.rank)}）`);
+  if (A.w !== B.w) pros.push('<b>' + (A.w > B.w ? A : B).team + '</b> 多赢 ' + Math.abs(A.w - B.w) + ' 场');
+  if (da !== null && db !== null && da !== db) {
+    pros.push('<b>' + (da > db ? A : B).team + '</b> 场均净胜多 ' + Math.abs(da - db).toFixed(1) + ' 分');
+  }
+  if (A.rank !== B.rank) pros.push('小组名次 ' + A.group + '组第' + A.rank + ' 对 ' + B.group + '组第' + B.rank);
   if (!pros.length) pros.push('两队小组赛账面几乎持平，这场看临场。');
 
-  box.innerHTML = `<h3>${A.team} vs ${B.team}</h3>
-    <table><tr><th>项目</th><th style="text-align:right">${A.team}</th><th style="text-align:right">${B.team}</th></tr>${rows}</table>
-    <p>${pros.join('；')}。</p>
-    <p style="color:#c39cab;font-size:12.5px">按小组赛账面看，占优的一方不一定是官方图里的赢家 —— 这个模拟器只摆数据，胜负由你点。</p>`;
-  box.scrollIntoView({behavior:'smooth', block:'center'});
+  box.innerHTML = '<h3>' + A.team + ' vs ' + B.team + '</h3>' +
+    '<table><tr><th>项目</th><th style="text-align:right">' + A.team + '</th>' +
+    '<th style="text-align:right">' + B.team + '</th></tr>' + rows + '</table>' +
+    '<p>' + pros.join('；') + '。</p>' +
+    '<p style="color:#8fa6c2;font-size:12.5px">账面占优的一方不一定就赢——这个盘只摆数据，胜负由你点。</p>';
+  box.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 
-/* ---- 按钮 ---- */
+/* ---------- 按钮 ---------- */
 $('#btnReset').onclick = () => { pick = {}; render(); };
-$('#btnPic').onclick = () => { pick = Object.assign({}, DATA.picture); render(); };
+$('#btnPic').onclick = () => { pick = Object.assign({}, DATA.picture); revalidate(); render(); };
 
-function strength(t) {
-  const d = diff(t) || 0;
-  return d / 6 + (t.w - t.l) * 0.22;   // 净胜分 + 胜负差，粗略实力
-}
-function weightedPick(aSeed, bSeed) {
-  const A = SEEDS[aSeed], B = SEEDS[bSeed];
-  const p = 1 / (1 + Math.exp(-(strength(A) - strength(B))));
-  return Math.random() < p ? aSeed : bSeed;
+function strength(t) { const d = diff(t) || 0; return d / 6 + (t.w - t.l) * 0.22; }
+function wpick(a, b) {
+  const p = 1 / (1 + Math.exp(-(strength(SEEDS[a]) - strength(SEEDS[b]))));
+  return Math.random() < p ? a : b;
 }
 function playOnce(weighted) {
   const out = {};
-  for (const m of MS) {                    // MS 已按轮次顺序排好
-    const a = m.a[0] === 'W' ? out[m.a.slice(1)] : m.a;
-    const b = m.b[0] === 'W' ? out[m.b.slice(1)] : m.b;
-    if (!a || !b) { continue; }
-    out[m.id] = weighted ? weightedPick(a, b) : (Math.random() < .5 ? a : b);
+  for (const m of MATCHES) {
+    const resol = k => (SEEDS[k] ? k : (out[SRC[k]] || null));
+    const a = resol(m.a), b = resol(m.b);
+    if (!a || !b) continue;
+    out[m.id] = weighted ? wpick(a, b) : (Math.random() < 0.5 ? a : b);
   }
   return out;
 }
 $('#btnRand').onclick = () => { pick = playOnce(false); render(); };
-
 $('#btnProb').onclick = () => {
   const N = 2000, cnt = {};
   for (let i = 0; i < N; i++) {
-    const r = playOnce(true);
-    const c = r['F'];
+    const c = playOnce(true)['FIN'];
     if (c) cnt[c] = (cnt[c] || 0) + 1;
   }
   const rows = Object.entries(cnt).sort((x, y) => y[1] - x[1])
-    .map(([s, n]) => `<tr><td>${SEEDS[s].seed} ${SEEDS[s].team}</td><td class="n">${(100 * n / N).toFixed(1)}%</td></tr>`).join('');
+    .map(e => '<tr><td>' + e[0] + ' ' + SEEDS[e[0]].team + '</td><td class="n">' +
+              (100 * e[1] / N).toFixed(1) + '%</td></tr>').join('');
   const box = $('#detail');
-  box.innerHTML = `<h3>按小组赛实力的 2000 次模拟（夺冠概率）</h3>
-    <table><tr><th>球队</th><th style="text-align:right">夺冠概率</th></tr>${rows}</table>
-    <p style="color:#c39cab;font-size:12.5px">权重＝小组赛净胜分与胜负差，单败淘汰所以概率分散。这只是拿账面实力随机跑出来的分布，不是官方结论，也不代表我预测谁赢。</p>`;
-  box.scrollIntoView({behavior:'smooth', block:'center'});
+  box.innerHTML = '<h3>按小组赛实力跑 2000 次（夺冠概率）</h3>' +
+    '<table><tr><th>球队</th><th style="text-align:right">夺冠概率</th></tr>' + rows + '</table>' +
+    '<p style="color:#8fa6c2;font-size:12.5px">权重＝小组赛净胜分与胜负差。单败淘汰本来就抖，这只是账面实力的分布，不是预测。</p>';
+  box.scrollIntoView({behavior: 'smooth', block: 'center'});
 };
 
+/* ---------- 缩放 ---------- */
+function fit() {
+  const stage = $('#stage'), scaler = $('#scaler');
+  const s = Math.min(1, Math.max(0.55, (stage.clientWidth - 20) / 1280));
+  scaler.style.transform = 'scale(' + s + ')';
+  stage.style.height = (620 * s + 12) + 'px';
+}
+
+buildLinks();
+buildBoxes();
+buildInfoRows();
 render();
+fit();
+window.addEventListener('resize', fit);
 </script>
 </body>
 </html>
