@@ -38,6 +38,19 @@ COUNTY_CENTERS = {
 # 关键词识别：只在轨迹描述/标注点名称里找，找不到就是 null（未知），不推断
 WATER_KEYS = ("瀑布", "溪", "涧", "水潭", "深潭", "水源", "涉水")
 FAMILY_KEYS = ("亲子", "家庭", "儿童", "遛娃")
+# 命中 FAMILY_KEYS 的**同一分句**里出现这些否定词，就不算「适合亲子」。
+# 实测：金兰古道迷你环线的描述是「线路不适合新手和亲子」——没有这道闸，它会被判成
+# 「亲子可走」，而同一份 GPX 的名字叫「新手勿试」、爬升 543 m/6.35 km。
+NEG_FAMILY_KEYS = ("不适合", "不宜", "不建议", "不推荐", "禁止", "严禁", "勿", "别", "危险")
+_FAMILY_SPLIT = re.compile(r"[。！？；\n，,]")
+
+
+def family_tag_signal(text):
+    """描述/标注点里是否**正面**提到亲子——否定的不算。找不到就是 None。"""
+    for clause in _FAMILY_SPLIT.split(text):
+        if any(k in clause for k in FAMILY_KEYS) and not any(n in clause for n in NEG_FAMILY_KEYS):
+            return True
+    return None
 
 
 def strip_ns(tag):
@@ -417,7 +430,7 @@ def parse_gpx(path):
         has_water = False
     else:
         has_water = None
-    family_tag = True if any(k in blob for k in FAMILY_KEYS) else None
+    family_tag = family_tag_signal(blob)
     if family_tag:
         family = True
 

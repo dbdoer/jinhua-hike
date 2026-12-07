@@ -1,7 +1,7 @@
 {
  "note": "gpx/ 里原始 GPX 文件的字节指纹。任何一项对不上，都意味着「下载原始 GPX」给出去的已经不是上传者导出的那串字节。.gitattributes 里 *.gpx 标了 -text，禁止 git 做行尾转换 —— 别去掉它。用 python tools/check_gpx_manifest.py 校验。",
  "algorithm": "sha256",
- "count": 77,
+ "count": 79,
  "files": [
   {
    "file": "三县第一潭三瀑.gpx",
@@ -291,6 +291,13 @@
    "name": "武义七驼峰"
   },
   {
+   "file": "武义大红岩景区路线.gpx",
+   "bytes": 82855,
+   "sha256": "1855dbfcf0e3007278bbdc7ff2390e0e5b19d902eec34bd7ff12df39a705f12e",
+   "track_id": "94935453",
+   "name": "武义大红岩（景区路线）"
+  },
+  {
    "file": "武义清风寨260513.gpx",
    "bytes": 88966,
    "sha256": "442fa50166b68fec9f9ae4eb72abb81449a57fffb86354491baa8af0a6f39eca",
@@ -478,6 +485,13 @@
    "sha256": "bb51d2cefbcecbaae097a612a9ca120839f37bd673e54176f1d9fe3f13d0d188",
    "track_id": "85871840",
    "name": "金兰古道小环线260614"
+  },
+  {
+   "file": "金兰古道迷你环线.gpx",
+   "bytes": 120142,
+   "sha256": "dd843b23d6d628e8756bcc6d9e6967b3d48633609b6c18a3c2f8f2f893fc1f9e",
+   "track_id": "94744534",
+   "name": "金兰古道迷你环（新手勿试）"
   },
   {
    "file": "金华九龙村玲珑村环线.gpx",
