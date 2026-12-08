@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>浙BA 十六强 · 对阵模拟器</title>
+<title>浙BA 十六强 · 对阵推演</title>
 <style>
 :root{
   --ink:#eef4ff; --sub:#9db3cf; --line:#2b4a72;
@@ -29,6 +29,7 @@ button{cursor:pointer;font:inherit;font-size:13px;padding:7px 15px;border-radius
   color:#e8dcc8;transition:.15s}
 button:hover{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 14px rgba(232,182,76,.25)}
 button.primary{background:linear-gradient(180deg,#8f3149,#5d1f30);border-color:#b0506c;color:#ffeef2}
+button.mini{padding:3px 10px;font-size:12px;border-radius:7px;margin-left:4px}
 
 /* ---------- 画布 ---------- */
 .stage{overflow-x:auto;overflow-y:hidden;padding:4px 10px 0;position:relative;z-index:1}
@@ -69,15 +70,12 @@ button.primary{background:linear-gradient(180deg,#8f3149,#5d1f30);border-color:#
 .bx.small .em{width:21px;height:21px;font-size:11px}
 .bx.small .nm{font-size:13px}
 .bx.small .tag{display:none}
-/* 判胜 */
 .bx.win{border-color:#5bd68f;background:linear-gradient(180deg,#154a34,#0d2d20);
   box-shadow:0 0 16px rgba(70,210,140,.38), inset 0 1px 0 rgba(120,255,190,.16)}
 .bx.win .em{background:radial-gradient(circle at 34% 30%,#d8fff0,#48c98a 60%,#1c6b45);
   border-color:#8ff0c0;box-shadow:0 0 10px rgba(80,220,150,.5);color:#06251a}
 .bx.win .nm{color:#bdffd8}
-/* 判负 */
 .bx.lose{opacity:.4;filter:saturate(.45)}
-/* 冠军框 */
 .bx.champ{border-color:var(--gold);background:linear-gradient(180deg,#5a3a10,#2b1a05);
   box-shadow:0 0 22px rgba(232,182,76,.42)}
 .bx.champ .nm{color:var(--gold2);font-size:15px}
@@ -93,7 +91,6 @@ button.primary{background:linear-gradient(180deg,#8f3149,#5d1f30);border-color:#
   shape-rendering:geometricPrecision}
 #links path.on{stroke-opacity:.62}
 #links path.on.hot{stroke:var(--cyan);stroke-width:3;stroke-opacity:1}
-/* 电流依次流过：上榜 → 竖线 → 进胜者框 */
 #links path[data-role="vg"]{transition-delay:.09s}
 #links path[data-role="tr"]{transition-delay:.2s}
 #links path.on.dim{stroke:#94a6bb;stroke-opacity:.6}
@@ -101,15 +98,18 @@ button.primary{background:linear-gradient(180deg,#8f3149,#5d1f30);border-color:#
 #links circle.dot.on{opacity:1;filter:url(#glow)}
 #links circle.dot.hot{fill:#fff;r:4.4}
 
-/* ---------- VS 行 ---------- */
+/* ---------- 赛程条 ---------- */
 .vsrow{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;
-  font-size:10px;color:#7f9bbd;cursor:pointer;border-radius:6px;transition:.15s;user-select:none}
+  font-size:10px;color:#7f9bbd;cursor:pointer;border-radius:6px;transition:.15s;user-select:none;
+  white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
 .vsrow:hover{color:var(--cyan);background:rgba(95,240,255,.06)}
+.vsrow.live{color:#ffd98a}
+.vsrow.done{color:#8ff0c0}
 
 /* ---------- 数据面板 ---------- */
-.panel{max-width:880px;margin:4px auto 0;padding:0 20px 40px;position:relative;z-index:5}
+.panel{max-width:980px;margin:4px auto 0;padding:0 20px 40px;position:relative;z-index:5}
 .card{background:rgba(13,22,36,.9);border:1px solid #2b4a72;border-radius:13px;
-  padding:15px 20px;font-size:13.5px;line-height:1.85}
+  padding:15px 20px;font-size:13.5px;line-height:1.85;margin-bottom:14px}
 .card h3{margin:0 0 9px;font-size:14.5px;color:var(--gold2)}
 table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0}
 th,td{padding:5px 9px;border-bottom:1px solid #25384f;text-align:left}
@@ -117,20 +117,30 @@ th{color:var(--sub);font-weight:600;font-size:12px}
 td.n{text-align:right;font-variant-numeric:tabular-nums}
 .adv{color:#7ce8a4;font-weight:700}
 .dis{color:#e0899a}
-footer{max-width:900px;margin:22px auto 44px;padding:0 22px;color:#8fa6c2;
+.sched td{font-size:12.5px;padding:5px 8px}
+.sched tr.past{color:#7e93ad}
+.sched tr.next{background:rgba(232,182,76,.07)}
+.sched input{width:44px;font:inherit;font-size:12.5px;text-align:center;padding:2px 4px;
+  border-radius:6px;border:1px solid #3d5c80;background:#0b1622;color:#e8f2ff}
+.sched .vs{color:#6e88a6;padding:0 4px}
+footer{max-width:940px;margin:22px auto 44px;padding:0 22px;color:#8fa6c2;
   font-size:12px;line-height:1.95;position:relative;z-index:5}
 footer b{color:#d9e6f5}
+footer a{color:#8fd8ff}
 .hint{display:none;text-align:center;color:#8fa6c2;font-size:11.5px;padding:2px 0 0}
-@media(max-width:700px){h1{font-size:18px}.sub{font-size:11.5px}.hint{display:block}}
+@media(max-width:700px){h1{font-size:18px}.sub{font-size:11.5px}.hint{display:block}
+  .panel{padding:0 10px 30px}.sched th:nth-child(3),.sched td:nth-child(3){display:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>浙BA · 十六强对阵</h1>
-  <div class="sub">点队伍＝判它赢这一场，胜者落进右侧胜者框，连线跟着长出来。数据更新至 <span id="upd"></span></div>
+  <div class="sub">点队伍＝判它<b>赢下这一场</b>；系列赛先赢 2 场晋级（总决赛 3 场）。
+    点两个框中间的赛程条，看整轮日期、场馆与两队账面。数据更新至 <span id="upd"></span></div>
   <div class="bar">
     <button id="btnReset">一键复位</button>
-    <button id="btnPic" class="primary">复原图中那份结果</button>
+    <button id="btnUndo">撤销一步</button>
+    <button id="btnPlay" class="primary">按实力推演到底</button>
     <button id="btnRand">随机跑一次</button>
     <button id="btnProb">按实力跑 2000 次</button>
   </div>
@@ -141,8 +151,8 @@ footer b{color:#d9e6f5}
     <div class="board" id="board">
       <svg id="links" viewBox="0 0 1280 620" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- 注意：线段是零厚度的横线/竖线，包围盒有一边为 0。
-               滤镜若用默认的 objectBoundingBox，滤镜区域会塌成 0，整条线渲染不出来。
+          <!-- 线段是零厚度的横线/竖线，包围盒有一边为 0。
+               滤镜若用默认 objectBoundingBox，滤镜区域会塌成 0，整条线渲染不出来。
                必须走 userSpaceOnUse，并按画布给够范围。 -->
           <filter id="glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1400" height="720">
             <feGaussianBlur stdDeviation="2.2" result="b"/>
@@ -202,51 +212,95 @@ footer b{color:#d9e6f5}
 <div class="panel">
   <div class="card" id="detail">
     <h3>怎么玩</h3>
-    <p>这是一张空盘，没有任何预设结果。点队伍名＝判它赢这一场，胜者立刻落进右侧胜者框，连线从框边长出来；点另一队＝改判；再点同一队＝取消。改了上游，跟它冲突的下游会自动清掉，不会留下「上面换了人、下面还是旧赢家」这种脏账。</p>
-    <p>每场两个框中间那条「VS · 双队数据」可以点开，比较两队小组赛战绩、胜率、场均得失分与净胜，占优的一项标绿。</p>
+    <p>这是一张空盘，没有任何预设结果。点队伍名＝判它赢下系列赛的下一场；同一队连点两次就是 2:0 拿下（三战两胜）。赢满两场，胜者落进右侧胜者框，连线跟着长出来。</p>
+    <p>点两个框中间那条赛程条，可以看这一轮的日期、主客场、场馆，以及两队小组赛账面数据。</p>
+  </div>
+
+  <div class="card">
+    <h3>16 进 8 赛程与战果 <span style="font-size:12px;color:#8fa6c2">（官方场序 169-192，均 19:30 开球）</span></h3>
+    <p style="margin:2px 0 6px;color:#8fa6c2;font-size:12.5px">
+      比分填在每场「下一场」那一行，点「记分」才生效——填完不点不算。<b>不填比分也能判</b>：直接在图上点队伍。</p>
+    <table class="sched" id="sched">
+      <thead><tr><th>场序</th><th>日期</th><th>组</th><th>对阵（主 vs 客）</th><th>场馆</th><th>比分</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p style="margin:6px 0 0;color:#8fa6c2;font-size:12px">8 进 4、半决赛、总决赛：官方日程尚未公布。8 进 4 与半决赛同为三战两胜，总决赛五战三胜。</p>
   </div>
 </div>
 
 <footer>
-  <p><b>赛制</b>：小组赛各组前 4 名进 16 强，按图中分区分为 E/F/G/H 四区，区内 1v4、2v3；各区出 1 队进四强，左右半区各一场半决赛，中间总决赛。</p>
-  <p><b>队名与战绩</b>来自 <a href="../" style="color:#8fd8ff">小组赛积分榜</a>（抓自浙BA官方赛果）。分区与种子位照图复刻，各队小组名次以官方积分榜为准。</p>
-  <p><b>模拟器</b>不改任何数据，只在本页记你点的结果；刷新即回到未选状态。「复原图中那份结果」是把那张截图里跑到一半的盘面照抄回来，纯作对照，不代表真实赛况。</p>
-  <p><b>2000 次模拟</b>拿小组赛净胜分与胜负差做权重随机跑出来，用来看概率量级，不是预测，也不是官方结论。</p>
+  <p><b>赛制</b>：小组赛各组前 4 名进 16 强，重新划入 E/F/G/H 四区（E、F 上半区，G、H 下半区），区内 1v4、2v3。
+    16 进 8、8 进 4、半决赛均为<b>三战两胜</b>，总决赛<b>五战三胜</b>；小组赛成绩占优的一方多一个主场（第 1、3 场在其主场）。</p>
+  <p><b>对阵</b>取自浙BA 官方 12 月 7 日抽签落位，<b>队名与小组赛战绩</b>来自 <a href="../">小组赛积分榜</a>（官方赛果）。
+    首轮日期、主客场与场馆取自官方赛程表（场序 169-192），本页不做推断。</p>
+  <p><b>概率</b>：用小组赛净胜分与胜负差估每场胜率，再按三战两胜（总决赛五战三胜）逐场掷，跑 2000 遍。
+    没有建模主客场差异，也不是预测，只是账面实力的分布。</p>
+  <p><b>本页记录只存在这台电脑的浏览器里</b>（localStorage），别人看不到。要让所有人看到，把比分写进
+    <code>data/bracket-2026.json</code> 后重跑 <code>tools/build_bracket.py</code>。</p>
 </footer>
 
 <script>
-const DATA = {"seeds": {"E1": {"team": "台州", "group": "A", "rank": 1, "w": 9, "l": 3, "ppg": 85.1, "papg": 70.8, "seed": "E1"}, "E2": {"team": "宁海", "group": "C", "rank": 2, "w": 9, "l": 3, "ppg": 83.5, "papg": 82.1, "seed": "E2"}, "E3": {"team": "安吉", "group": "A", "rank": 3, "w": 7, "l": 5, "ppg": 76.1, "papg": 76.9, "seed": "E3"}, "E4": {"team": "义乌", "group": "D", "rank": 4, "w": 6, "l": 6, "ppg": 73.2, "papg": 72.3, "seed": "E4"}, "F1": {"team": "温州", "group": "C", "rank": 1, "w": 9, "l": 3, "ppg": 95.7, "papg": 75.6, "seed": "F1"}, "F2": {"team": "瑞安", "group": "B", "rank": 2, "w": 9, "l": 3, "ppg": 79.8, "papg": 74.4, "seed": "F2"}, "F3": {"team": "诸暨", "group": "C", "rank": 3, "w": 8, "l": 4, "ppg": 84.2, "papg": 79.3, "seed": "F3"}, "F4": {"team": "江山", "group": "A", "rank": 4, "w": 6, "l": 6, "ppg": 74.0, "papg": 72.0, "seed": "F4"}, "G1": {"team": "永康", "group": "B", "rank": 1, "w": 9, "l": 3, "ppg": 84.5, "papg": 74.3, "seed": "G1"}, "G2": {"team": "富阳", "group": "D", "rank": 2, "w": 9, "l": 3, "ppg": 77.4, "papg": 71.0, "seed": "G2"}, "G3": {"team": "丽水", "group": "B", "rank": 3, "w": 9, "l": 3, "ppg": 80.2, "papg": 69.4, "seed": "G3"}, "G4": {"team": "金华", "group": "C", "rank": 4, "w": 8, "l": 4, "ppg": 78.8, "papg": 75.5, "seed": "G4"}, "H1": {"team": "苍南", "group": "D", "rank": 1, "w": 10, "l": 2, "ppg": 83.8, "papg": 71.8, "seed": "H1"}, "H2": {"team": "杭州", "group": "A", "rank": 2, "w": 9, "l": 3, "ppg": 80.8, "papg": 69.6, "seed": "H2"}, "H3": {"team": "宁波", "group": "D", "rank": 3, "w": 6, "l": 6, "ppg": 76.2, "papg": 76.9, "seed": "H3"}, "H4": {"team": "临海", "group": "B", "rank": 4, "w": 7, "l": 5, "ppg": 82.3, "papg": 73.0, "seed": "H4"}}, "boxes": [{"k": "E1", "x": 10, "y": 26, "w": 185, "h": 46, "kind": "seed"}, {"k": "E4", "x": 10, "y": 100, "w": 185, "h": 46, "kind": "seed"}, {"k": "E2", "x": 10, "y": 170, "w": 185, "h": 46, "kind": "seed"}, {"k": "E3", "x": 10, "y": 244, "w": 185, "h": 46, "kind": "seed"}, {"k": "E-a-w", "x": 225, "y": 65, "w": 118, "h": 42, "kind": "win"}, {"k": "E-b-w", "x": 225, "y": 209, "w": 118, "h": 42, "kind": "win"}, {"k": "E-c", "x": 372, "y": 137, "w": 118, "h": 42, "kind": "win"}, {"k": "H1", "x": 1085, "y": 26, "w": 185, "h": 46, "kind": "seed"}, {"k": "H4", "x": 1085, "y": 100, "w": 185, "h": 46, "kind": "seed"}, {"k": "H2", "x": 1085, "y": 170, "w": 185, "h": 46, "kind": "seed"}, {"k": "H3", "x": 1085, "y": 244, "w": 185, "h": 46, "kind": "seed"}, {"k": "H-a-w", "x": 937, "y": 65, "w": 118, "h": 42, "kind": "win"}, {"k": "H-b-w", "x": 937, "y": 209, "w": 118, "h": 42, "kind": "win"}, {"k": "H-c", "x": 790, "y": 137, "w": 118, "h": 42, "kind": "win"}, {"k": "F1", "x": 10, "y": 340, "w": 185, "h": 46, "kind": "seed"}, {"k": "F4", "x": 10, "y": 414, "w": 185, "h": 46, "kind": "seed"}, {"k": "F2", "x": 10, "y": 484, "w": 185, "h": 46, "kind": "seed"}, {"k": "F3", "x": 10, "y": 558, "w": 185, "h": 46, "kind": "seed"}, {"k": "F-a-w", "x": 225, "y": 379, "w": 118, "h": 42, "kind": "win"}, {"k": "F-b-w", "x": 225, "y": 523, "w": 118, "h": 42, "kind": "win"}, {"k": "F-c", "x": 372, "y": 451, "w": 118, "h": 42, "kind": "win"}, {"k": "G1", "x": 1085, "y": 340, "w": 185, "h": 46, "kind": "seed"}, {"k": "G4", "x": 1085, "y": 414, "w": 185, "h": 46, "kind": "seed"}, {"k": "G2", "x": 1085, "y": 484, "w": 185, "h": 46, "kind": "seed"}, {"k": "G3", "x": 1085, "y": 558, "w": 185, "h": 46, "kind": "seed"}, {"k": "G-a-w", "x": 937, "y": 379, "w": 118, "h": 42, "kind": "win"}, {"k": "G-b-w", "x": 937, "y": 523, "w": 118, "h": 42, "kind": "win"}, {"k": "G-c", "x": 790, "y": 451, "w": 118, "h": 42, "kind": "win"}, {"k": "FIN-L", "x": 505, "y": 290, "w": 130, "h": 50, "kind": "fin"}, {"k": "FIN-R", "x": 645, "y": 290, "w": 130, "h": 50, "kind": "fin"}, {"k": "CHP", "x": 575, "y": 395, "w": 130, "h": 50, "kind": "champ"}], "matches": [{"id": "E-a", "a": "E1", "b": "E4", "out": "E-a-w"}, {"id": "E-b", "a": "E2", "b": "E3", "out": "E-b-w"}, {"id": "E-c", "a": "E-a-w", "b": "E-b-w", "out": "E-c"}, {"id": "F-a", "a": "F1", "b": "F4", "out": "F-a-w"}, {"id": "F-b", "a": "F2", "b": "F3", "out": "F-b-w"}, {"id": "F-c", "a": "F-a-w", "b": "F-b-w", "out": "F-c"}, {"id": "SF-L", "a": "E-c", "b": "F-c", "out": "FIN-L"}, {"id": "H-a", "a": "H1", "b": "H4", "out": "H-a-w"}, {"id": "H-b", "a": "H2", "b": "H3", "out": "H-b-w"}, {"id": "H-c", "a": "H-a-w", "b": "H-b-w", "out": "H-c"}, {"id": "G-a", "a": "G1", "b": "G4", "out": "G-a-w"}, {"id": "G-b", "a": "G2", "b": "G3", "out": "G-b-w"}, {"id": "G-c", "a": "G-a-w", "b": "G-b-w", "out": "G-c"}, {"id": "SF-R", "a": "H-c", "b": "G-c", "out": "FIN-R"}, {"id": "FIN", "a": "FIN-L", "b": "FIN-R", "out": "CHP"}], "picture": {"E-a": "E1", "E-b": "E2", "E-c": "E1", "F-a": "F1", "F-b": "F2", "F-c": "F1", "G-a": "G1", "G-b": "G2", "G-c": "G2", "H-a": "H1", "H-b": "H2", "H-c": "H1", "SF-L": "F1", "SF-R": "H1", "FIN": "F1"}, "w": 1280, "updated_at": "2026-11-14"};
-const SEEDS = DATA.seeds, MATCHES = DATA.matches, W = DATA.w;
+const DATA = {"seeds": {"E1": {"team": "台州", "group": "A", "rank": 1, "w": 9, "l": 3, "ppg": 85.1, "papg": 70.8, "seed": "E1"}, "E2": {"team": "宁海", "group": "C", "rank": 2, "w": 9, "l": 3, "ppg": 83.5, "papg": 82.1, "seed": "E2"}, "E3": {"team": "安吉", "group": "A", "rank": 3, "w": 7, "l": 5, "ppg": 76.1, "papg": 76.9, "seed": "E3"}, "E4": {"team": "义乌", "group": "D", "rank": 4, "w": 6, "l": 6, "ppg": 73.2, "papg": 72.3, "seed": "E4"}, "F1": {"team": "温州", "group": "C", "rank": 1, "w": 9, "l": 3, "ppg": 95.7, "papg": 75.6, "seed": "F1"}, "F2": {"team": "瑞安", "group": "B", "rank": 2, "w": 9, "l": 3, "ppg": 79.8, "papg": 74.4, "seed": "F2"}, "F3": {"team": "诸暨", "group": "C", "rank": 3, "w": 8, "l": 4, "ppg": 84.2, "papg": 79.3, "seed": "F3"}, "F4": {"team": "江山", "group": "A", "rank": 4, "w": 6, "l": 6, "ppg": 74.0, "papg": 72.0, "seed": "F4"}, "G1": {"team": "永康", "group": "B", "rank": 1, "w": 9, "l": 3, "ppg": 84.5, "papg": 74.3, "seed": "G1"}, "G2": {"team": "富阳", "group": "D", "rank": 2, "w": 9, "l": 3, "ppg": 77.4, "papg": 71.0, "seed": "G2"}, "G3": {"team": "丽水", "group": "B", "rank": 3, "w": 9, "l": 3, "ppg": 80.2, "papg": 69.4, "seed": "G3"}, "G4": {"team": "金华", "group": "C", "rank": 4, "w": 8, "l": 4, "ppg": 78.8, "papg": 75.5, "seed": "G4"}, "H1": {"team": "苍南", "group": "D", "rank": 1, "w": 10, "l": 2, "ppg": 83.8, "papg": 71.8, "seed": "H1"}, "H2": {"team": "杭州", "group": "A", "rank": 2, "w": 9, "l": 3, "ppg": 80.8, "papg": 69.6, "seed": "H2"}, "H3": {"team": "宁波", "group": "D", "rank": 3, "w": 6, "l": 6, "ppg": 76.2, "papg": 76.9, "seed": "H3"}, "H4": {"team": "临海", "group": "B", "rank": 4, "w": 7, "l": 5, "ppg": 82.3, "papg": 73.0, "seed": "H4"}}, "boxes": [{"k": "E1", "x": 10, "y": 26, "w": 185, "h": 46, "kind": "seed"}, {"k": "E4", "x": 10, "y": 100, "w": 185, "h": 46, "kind": "seed"}, {"k": "E2", "x": 10, "y": 170, "w": 185, "h": 46, "kind": "seed"}, {"k": "E3", "x": 10, "y": 244, "w": 185, "h": 46, "kind": "seed"}, {"k": "E-a-w", "x": 225, "y": 65, "w": 118, "h": 42, "kind": "win"}, {"k": "E-b-w", "x": 225, "y": 209, "w": 118, "h": 42, "kind": "win"}, {"k": "E-c", "x": 372, "y": 137, "w": 118, "h": 42, "kind": "win"}, {"k": "H1", "x": 1085, "y": 26, "w": 185, "h": 46, "kind": "seed"}, {"k": "H4", "x": 1085, "y": 100, "w": 185, "h": 46, "kind": "seed"}, {"k": "H2", "x": 1085, "y": 170, "w": 185, "h": 46, "kind": "seed"}, {"k": "H3", "x": 1085, "y": 244, "w": 185, "h": 46, "kind": "seed"}, {"k": "H-a-w", "x": 937, "y": 65, "w": 118, "h": 42, "kind": "win"}, {"k": "H-b-w", "x": 937, "y": 209, "w": 118, "h": 42, "kind": "win"}, {"k": "H-c", "x": 790, "y": 137, "w": 118, "h": 42, "kind": "win"}, {"k": "F1", "x": 10, "y": 340, "w": 185, "h": 46, "kind": "seed"}, {"k": "F4", "x": 10, "y": 414, "w": 185, "h": 46, "kind": "seed"}, {"k": "F2", "x": 10, "y": 484, "w": 185, "h": 46, "kind": "seed"}, {"k": "F3", "x": 10, "y": 558, "w": 185, "h": 46, "kind": "seed"}, {"k": "F-a-w", "x": 225, "y": 379, "w": 118, "h": 42, "kind": "win"}, {"k": "F-b-w", "x": 225, "y": 523, "w": 118, "h": 42, "kind": "win"}, {"k": "F-c", "x": 372, "y": 451, "w": 118, "h": 42, "kind": "win"}, {"k": "G1", "x": 1085, "y": 340, "w": 185, "h": 46, "kind": "seed"}, {"k": "G4", "x": 1085, "y": 414, "w": 185, "h": 46, "kind": "seed"}, {"k": "G2", "x": 1085, "y": 484, "w": 185, "h": 46, "kind": "seed"}, {"k": "G3", "x": 1085, "y": 558, "w": 185, "h": 46, "kind": "seed"}, {"k": "G-a-w", "x": 937, "y": 379, "w": 118, "h": 42, "kind": "win"}, {"k": "G-b-w", "x": 937, "y": 523, "w": 118, "h": 42, "kind": "win"}, {"k": "G-c", "x": 790, "y": 451, "w": 118, "h": 42, "kind": "win"}, {"k": "FIN-L", "x": 505, "y": 290, "w": 130, "h": 50, "kind": "fin"}, {"k": "FIN-R", "x": 645, "y": 290, "w": 130, "h": 50, "kind": "fin"}, {"k": "CHP", "x": 575, "y": 395, "w": 130, "h": 50, "kind": "champ"}], "series": [{"id": "E-a", "round": "r16", "zone": "E", "bo": 3, "a": "E1", "b": "E4", "out": "E-a-w", "games": [{"no": 175, "date": "2026-12-12", "time": "19:30", "home": "E1", "away": "E4", "venue": "椒江体育馆", "md": "12/12", "wd": "周六", "label": "12/12 周六 19:30"}, {"no": 183, "date": "2026-12-15", "time": "19:30", "home": "E4", "away": "E1", "venue": "义乌梅湖体育中心体育馆", "md": "12/15", "wd": "周二", "label": "12/15 周二 19:30"}, {"no": 191, "date": "2026-12-18", "time": "19:30", "home": "E1", "away": "E4", "venue": "椒江体育馆", "md": "12/18", "wd": "周五", "label": "12/18 周五 19:30"}]}, {"id": "E-b", "round": "r16", "zone": "E", "bo": 3, "a": "E2", "b": "E3", "out": "E-b-w", "games": [{"no": 176, "date": "2026-12-12", "time": "19:30", "home": "E2", "away": "E3", "venue": "宁海中学体育馆", "md": "12/12", "wd": "周六", "label": "12/12 周六 19:30"}, {"no": 184, "date": "2026-12-15", "time": "19:30", "home": "E3", "away": "E2", "venue": "安吉县体育中心（龙山馆）", "md": "12/15", "wd": "周二", "label": "12/15 周二 19:30"}, {"no": 192, "date": "2026-12-18", "time": "19:30", "home": "E2", "away": "E3", "venue": "宁海中学体育馆", "md": "12/18", "wd": "周五", "label": "12/18 周五 19:30"}]}, {"id": "E-c", "round": "qf", "zone": "E", "bo": 3, "a": "E-a-w", "b": "E-b-w", "out": "E-c", "games": []}, {"id": "F-a", "round": "r16", "zone": "F", "bo": 3, "a": "F1", "b": "F4", "out": "F-a-w", "games": [{"no": 173, "date": "2026-12-11", "time": "19:30", "home": "F1", "away": "F4", "venue": "温州体育中心体育馆", "md": "12/11", "wd": "周五", "label": "12/11 周五 19:30"}, {"no": 181, "date": "2026-12-14", "time": "19:30", "home": "F4", "away": "F1", "venue": "江山虎山运动公园体育馆", "md": "12/14", "wd": "周一", "label": "12/14 周一 19:30"}, {"no": 189, "date": "2026-12-17", "time": "19:30", "home": "F1", "away": "F4", "venue": "温州体育中心体育馆", "md": "12/17", "wd": "周四", "label": "12/17 周四 19:30"}]}, {"id": "F-b", "round": "r16", "zone": "F", "bo": 3, "a": "F2", "b": "F3", "out": "F-b-w", "games": [{"no": 174, "date": "2026-12-11", "time": "19:30", "home": "F2", "away": "F3", "venue": "瑞安市体育馆", "md": "12/11", "wd": "周五", "label": "12/11 周五 19:30"}, {"no": 182, "date": "2026-12-14", "time": "19:30", "home": "F3", "away": "F2", "venue": "浙江农林大学暨阳学院体育馆", "md": "12/14", "wd": "周一", "label": "12/14 周一 19:30"}, {"no": 190, "date": "2026-12-17", "time": "19:30", "home": "F2", "away": "F3", "venue": "瑞安市体育馆", "md": "12/17", "wd": "周四", "label": "12/17 周四 19:30"}]}, {"id": "F-c", "round": "qf", "zone": "F", "bo": 3, "a": "F-a-w", "b": "F-b-w", "out": "F-c", "games": []}, {"id": "SF-L", "round": "sf", "zone": "L", "bo": 3, "a": "E-c", "b": "F-c", "out": "FIN-L", "games": []}, {"id": "H-a", "round": "r16", "zone": "H", "bo": 3, "a": "H1", "b": "H4", "out": "H-a-w", "games": [{"no": 169, "date": "2026-12-10", "time": "19:30", "home": "H1", "away": "H4", "venue": "苍南县体育中心体育馆", "md": "12/10", "wd": "周四", "label": "12/10 周四 19:30"}, {"no": 177, "date": "2026-12-13", "time": "19:30", "home": "H4", "away": "H1", "venue": "临海市体育馆", "md": "12/13", "wd": "周日", "label": "12/13 周日 19:30"}, {"no": 185, "date": "2026-12-16", "time": "19:30", "home": "H1", "away": "H4", "venue": "苍南县体育中心体育馆", "md": "12/16", "wd": "周三", "label": "12/16 周三 19:30"}]}, {"id": "H-b", "round": "r16", "zone": "H", "bo": 3, "a": "H2", "b": "H3", "out": "H-b-w", "games": [{"no": 170, "date": "2026-12-10", "time": "19:30", "home": "H2", "away": "H3", "venue": "拱墅运河体育公园体育馆", "md": "12/10", "wd": "周四", "label": "12/10 周四 19:30"}, {"no": 178, "date": "2026-12-13", "time": "19:30", "home": "H3", "away": "H2", "venue": "奉化区体育中心体育馆", "md": "12/13", "wd": "周日", "label": "12/13 周日 19:30"}, {"no": 186, "date": "2026-12-16", "time": "19:30", "home": "H2", "away": "H3", "venue": "拱墅运河体育公园体育馆", "md": "12/16", "wd": "周三", "label": "12/16 周三 19:30"}]}, {"id": "H-c", "round": "qf", "zone": "H", "bo": 3, "a": "H-a-w", "b": "H-b-w", "out": "H-c", "games": []}, {"id": "G-a", "round": "r16", "zone": "G", "bo": 3, "a": "G1", "b": "G4", "out": "G-a-w", "games": [{"no": 171, "date": "2026-12-10", "time": "19:30", "home": "G1", "away": "G4", "venue": "永康五金技师学院体育馆", "md": "12/10", "wd": "周四", "label": "12/10 周四 19:30"}, {"no": 179, "date": "2026-12-13", "time": "19:30", "home": "G4", "away": "G1", "venue": "金华市体育中心体育馆", "md": "12/13", "wd": "周日", "label": "12/13 周日 19:30"}, {"no": 187, "date": "2026-12-16", "time": "19:30", "home": "G1", "away": "G4", "venue": "永康五金技师学院体育馆", "md": "12/16", "wd": "周三", "label": "12/16 周三 19:30"}]}, {"id": "G-b", "round": "r16", "zone": "G", "bo": 3, "a": "G2", "b": "G3", "out": "G-b-w", "games": [{"no": 172, "date": "2026-12-11", "time": "19:30", "home": "G2", "away": "G3", "venue": "富阳体育中心体育馆", "md": "12/11", "wd": "周五", "label": "12/11 周五 19:30"}, {"no": 180, "date": "2026-12-14", "time": "19:30", "home": "G3", "away": "G2", "venue": "丽水市体育中心篮球馆", "md": "12/14", "wd": "周一", "label": "12/14 周一 19:30"}, {"no": 188, "date": "2026-12-17", "time": "19:30", "home": "G2", "away": "G3", "venue": "富阳体育中心体育馆", "md": "12/17", "wd": "周四", "label": "12/17 周四 19:30"}]}, {"id": "G-c", "round": "qf", "zone": "G", "bo": 3, "a": "G-a-w", "b": "G-b-w", "out": "G-c", "games": []}, {"id": "SF-R", "round": "sf", "zone": "R", "bo": 3, "a": "H-c", "b": "G-c", "out": "FIN-R", "games": []}, {"id": "FIN", "round": "final", "zone": "F", "bo": 5, "a": "FIN-L", "b": "FIN-R", "out": "CHP", "games": []}], "format": {"r16": 3, "qf": 3, "sf": 3, "final": 5, "home_rule": "三战两胜：小组赛成绩占优的一方（种子位高）多一个主场，第 1、3 场在其主场；第 2 场去对方主场。总决赛五战三胜，按 2-2-1 排（前两场与第 5 场在高位种子主场），官方日程未公布。"}, "sources": [{"name": "浙BA 16 强抽签结果与赛制（浙江体育 / 潮新闻，2026-12-07）", "url": "https://tidenews.com.cn/news.html?id=3635428"}, {"name": "16 进 8 赛程表（浙江体育，场序 169-192）", "url": "https://www.66wz.com/wendu/system/2026/12/07/105885552.shtml"}], "updated_at": "2026-12-08", "w": 1280};
+const SEEDS = DATA.seeds, BOX = {}, S = {}, BELONG = {}, SRC = {};
+DATA.boxes.forEach(b => BOX[b.k] = b);
+DATA.series.forEach(s => S[s.id] = s);
+DATA.series.forEach(s => { BELONG[s.a] = {s: s.id}; BELONG[s.b] = {s: s.id}; SRC[s.out] = s.id; });
+const SERIES = DATA.series;                 // 已是拓扑序：先首轮，后上面几轮
 document.getElementById('upd').textContent = DATA.updated_at || '';
 
-const BOX = {};
-DATA.boxes.forEach(b => BOX[b.k] = b);
-const M = {};
-MATCHES.forEach(m => M[m.id] = m);
-// 框 → 它是哪一场的候选（点击用）
-const BELONG = {};
-MATCHES.forEach(m => { BELONG[m.a] = {m: m.id}; BELONG[m.b] = {m: m.id}; });
-// 胜者框 → 由哪一场决定
-const SRC = {};
-MATCHES.forEach(m => SRC[m.out] = m.id);
+const STORE = 'zheba-bracket-v2';
+let res = {};              // 系列赛 id -> [{w: 种子位, hs: 分, as: 分}]
+let history = [];          // 撤销栈（快照）
+let prevSeen = {};
 
-let pick = {};        // matchId -> seed label
-let prevSeen = {};    // 上轮渲染各框里的队伍，用来判断「新落位」
-
-function occ(key) {
-  if (SEEDS[key]) return key;            // 种子位固定
-  const src = SRC[key];
-  return src ? (pick[src] || null) : null;
+const need = sid => (S[sid].bo === 5 ? 3 : 2);
+const gamesOf = sid => res[sid] || [];
+function winsOf(sid, key) {
+  if (!key) return 0;
+  return gamesOf(sid).filter(g => g.w === key).length;
 }
-function cands(mid) {
-  const m = M[mid];
-  return [occ(m.a), occ(m.b)].filter(Boolean);
+function occ(key) {                          // 框里现在是谁（种子位标签）
+  if (SEEDS[key]) return key;
+  const src = SRC[key];
+  return src ? (winnerOf(src) || null) : null;
+}
+function participants(sid) { return [occ(S[sid].a), occ(S[sid].b)]; }
+function winnerOf(sid) {
+  const n = need(sid);
+  for (const key of participants(sid)) {
+    if (key && winsOf(sid, key) >= n) return key;
+  }
+  return null;
 }
 function revalidate() {
-  for (const m of MATCHES) {             // MATCHES 已是拓扑序
-    if (!pick[m.id]) continue;
-    if (!cands(m.id).includes(pick[m.id])) delete pick[m.id];
+  for (const s of SERIES) {
+    const games = gamesOf(s.id);
+    if (!games.length) continue;
+    const ps = participants(s.id);
+    if (games.some(g => !ps.includes(g.w))) { res[s.id] = []; continue; }
+    const n = need(s.id);
+    let a = 0, b = 0; const keep = [];
+    for (const g of games) {                 // 分出胜负后多点的场次一律截掉
+      if (a >= n || b >= n) break;
+      keep.push(g);
+      if (g.w === ps[0]) a++; else b++;
+    }
+    res[s.id] = keep;
   }
+}
+function snapshot() { history.push(JSON.stringify(res)); if (history.length > 60) history.shift(); }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(res)); } catch (e) {} }
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    for (const sid in obj) {
+      if (!S[sid] || !Array.isArray(obj[sid])) continue;
+      res[sid] = obj[sid].filter(g => g && typeof g.w === 'string');
+    }
+    revalidate();
+  } catch (e) { res = {}; }
 }
 
 /* ---------- 连线（只建一次，动画切 class） ---------- */
@@ -266,35 +320,27 @@ function dotEl(x, y) {
   document.getElementById('dots').appendChild(c);
   return c;
 }
-
 function buildLinks() {
-  for (const m of MATCHES) {
+  for (const m of SERIES) {
     const A = BOX[m.a], B = BOX[m.b], T = BOX[m.out];
     if (!A || !B || !T) continue;
     const ya = A.y + A.h / 2, yb = B.y + B.h / 2, yt = T.y + T.h / 2;
     const rightward = T.x > A.x;
-    const xa = rightward ? A.x + A.w : A.x;      // 源框出线边
+    const xa = rightward ? A.x + A.w : A.x;
     const xb = rightward ? B.x + B.w : B.x;
-    const xt = rightward ? T.x : T.x + T.w;      // 目标框入线边
-    // 决赛 → 冠军：目标在正下方，走竖线
+    const xt = rightward ? T.x : T.x + T.w;
     const vertical = T.y > A.y + A.h && Math.abs(yt - ya) > 30;
     const ymid = (ya + yb) / 2;
 
     let xm, segs;
     if (vertical) {
       xm = (xa + xb) / 2;
-      segs = [
-        {role: 's1', d: [xa, ya, xm, ya]},
-        {role: 's2', d: [xb, yb, xm, yb]}
-      ];
+      segs = [{role: 's1', d: [xa, ya, xm, ya]}, {role: 's2', d: [xb, yb, xm, yb]}];
       if (Math.abs(ya - yb) > 1) segs.push({role: 'vg', d: [xm, ya, xm, yb]});
       segs.push({role: 'tr', d: [xm, ymid, xm, T.y]});
     } else {
       xm = (xa + xt) / 2;
-      segs = [
-        {role: 's1', d: [xa, ya, xm, ya]},
-        {role: 's2', d: [xb, yb, xm, yb]}
-      ];
+      segs = [{role: 's1', d: [xa, ya, xm, ya]}, {role: 's2', d: [xb, yb, xm, yb]}];
       if (Math.abs(ya - yb) > 1) segs.push({role: 'vg', d: [xm, ya, xm, yb]});
       segs.push({role: 'tr', d: [xm, ymid, xt, ymid]});
     }
@@ -304,7 +350,7 @@ function buildLinks() {
       const len = el.getTotalLength();
       el.dataset.len = len;
       el.style.strokeDasharray = len + ' ' + len;
-      el.style.strokeDashoffset = len;        // 先藏起来，判定后长出来
+      el.style.strokeDashoffset = len;
       el.dataset.role = s.role;
       grp.segs.push(el);
     }
@@ -328,13 +374,16 @@ function buildBoxes() {
 }
 
 function tap(key) {
-  const t = occ(key);
   const bl = BELONG[key];
-  if (!t || !bl) return;
-  if (pick[bl.m] === t) delete pick[bl.m];
-  else pick[bl.m] = t;
-  revalidate();
-  render();
+  if (!bl) return;
+  const sid = bl.s;
+  if (winnerOf(sid)) return;                  // 系列赛已定
+  const ps = participants(sid);
+  if (!ps.includes(key)) return;
+  if (winsOf(sid, key) >= need(sid)) return;
+  snapshot();
+  (res[sid] = res[sid] || []).push({w: key, hs: null, as: null});
+  revalidate(); save(); render();
 }
 
 /* ---------- 渲染 ---------- */
@@ -357,15 +406,16 @@ function render() {
       em.textContent = s.team.replace(/队$/, '').charAt(0);
       nm.textContent = s.team;
       tg.textContent = small ? '' : (s.group + '组·第' + s.rank);
-      rc.textContent = small ? (s.w + '-' + s.l) : (s.w + '-' + s.l);
+      rc.textContent = s.w + '-' + s.l;
     }
 
     el.classList.remove('win', 'lose');
     const bl = BELONG[b.k];
-    if (!small && bl && pick[bl.m]) {
-      el.classList.add(pick[bl.m] === t ? 'win' : 'lose');
+    if (bl) {
+      const w = winnerOf(bl.s);
+      if (w) el.classList.add(w === t ? 'win' : 'lose');
     }
-    if (small && SRC[b.k] && pick[SRC[b.k]]) el.classList.add('win');
+    if (b.kind === 'champ' && t) el.classList.add('win');
 
     if (t && prevSeen[b.k] !== t) {
       el.classList.remove('pop');
@@ -377,20 +427,20 @@ function render() {
   prevSeen = seenNow;
 
   for (const g of LINE) {
-    const m = M[g.mid];
-    const a = occ(m.a), b = occ(m.b), w = pick[m.id];
-    const bothIn = !!a && !!b, hasWin = !!w;
+    const m = S[g.mid];
+    const a = occ(m.a), b = occ(m.b), w = winnerOf(m.id);
+    const bothIn = !!a && !!b;
     for (const el of g.segs) {
       const role = el.dataset.role;
-      const on = role === 'tr' ? hasWin : bothIn;
+      const on = role === 'tr' ? !!w : bothIn;
       el.classList.toggle('on', on);
       el.style.strokeDashoffset = on ? 0 : el.dataset.len;
       if (on && (role === 's1' || role === 's2')) {
         const mine = role === 's1' ? a : b;
-        el.classList.toggle('hot', hasWin && mine === w);
-        el.classList.toggle('dim', hasWin && mine !== w);
+        el.classList.toggle('hot', !!w && mine === w);
+        el.classList.toggle('dim', !!w && mine !== w);
       } else if (on) {
-        el.classList.toggle('hot', hasWin);
+        el.classList.toggle('hot', !!w);
         el.classList.remove('dim');
       } else {
         el.classList.remove('hot', 'dim');
@@ -399,26 +449,41 @@ function render() {
     g.dot.classList.toggle('on', bothIn);
     g.dot.classList.toggle('hot', !!w);
   }
+  renderVsRows();
+  renderSched();
 }
 
-/* ---------- 面板 ---------- */
-const $ = s => document.querySelector(s);
-function pct(t) { const n = t.w + t.l; return n ? Math.round(100 * t.w / n) : 0; }
-function diff(t) { return (t.ppg != null && t.papg != null) ? +(t.ppg - t.papg).toFixed(1) : null; }
+function seriesText(sid, wide) {
+  const s = S[sid], rs = gamesOf(sid), ps = participants(sid);
+  const w = winnerOf(sid);
+  const aW = winsOf(sid, ps[0]), bW = winsOf(sid, ps[1]);
+  if (w) return {t: aW + ':' + bW + (wide ? ' ' + SEEDS[w].team + ' 晋级' : ' 晋级'), cls: 'done'};
+  if (!ps[0] || !ps[1]) return {t: '上游未定', cls: ''};
+  const g = s.games && s.games[rs.length];
+  if (g) {
+    const head = rs.length ? (aW + ':' + bW + ' · ') : '';
+    return {t: head + 'G' + (rs.length + 1) + ' ' + g.md + ' ' + SEEDS[g.home].team + '主场', cls: 'live'};
+  }
+  const head = rs.length ? (aW + ':' + bW + ' · ') : '';
+  return {t: head + 'G' + (rs.length + 1) + (wide ? ' · 日期待定' : ''), cls: rs.length ? 'live' : ''};
+}
 
-function buildInfoRows() {
-  for (const m of MATCHES) {
+const VROW = {};
+function buildVsRows() {
+  for (const m of SERIES) {
     const A = BOX[m.a], B = BOX[m.b];
     if (!A || !B) continue;
     const el = document.createElement('div');
     el.className = 'vsrow';
-    const side = Math.abs(A.y - B.y) < 1;      // 左右并排（总决赛）
+    const side = Math.abs(A.y - B.y) < 1;
+    let wide;
     if (side) {
       const x0 = Math.min(A.x, B.x), x1 = Math.max(A.x + A.w, B.x + B.w);
       el.style.left = x0 + 'px';
       el.style.width = (x1 - x0) + 'px';
       el.style.top = (A.y - 21) + 'px';
       el.style.height = '17px';
+      wide = true;
     } else {
       const gapTop = A.y + A.h, gap = B.y - gapTop;
       const h = Math.min(20, Math.max(14, gap - 2));
@@ -426,23 +491,113 @@ function buildInfoRows() {
       el.style.width = A.w + 'px';
       el.style.top = (gapTop + Math.max(0, (gap - h) / 2)) + 'px';
       el.style.height = h + 'px';
+      wide = A.w >= 150;
     }
-    el.textContent = 'VS · 双队数据';
     el.addEventListener('click', e => { e.stopPropagation(); showInfo(m.id); });
     document.getElementById('board').appendChild(el);
+    VROW[m.id] = {el, wide};
+  }
+}
+function renderVsRows() {
+  for (const sid in VROW) {
+    const {el, wide} = VROW[sid];
+    const r = seriesText(sid, wide);
+    el.textContent = r.t;
+    el.className = 'vsrow ' + r.cls;
+    const s = S[sid], g = s.games && s.games[gamesOf(sid).length];
+    el.title = g ? (g.label + ' · ' + g.venue) : (wide ? '日程待官方公布' : '');
   }
 }
 
-function showInfo(mid) {
-  const m = M[mid];
-  const a = occ(m.a), b = occ(m.b);
-  const box = $('#detail');
-  if (!a || !b) {
-    box.innerHTML = '<h3>双队数据</h3><p>这场两边还没定下来（上游没打完），先把它前面的比赛点出来。</p>';
+/* ---------- 赛程表 ---------- */
+function renderSched() {
+  const tb = document.querySelector('#sched tbody');
+  tb.innerHTML = '';
+  const list = [];
+  for (const s of SERIES) for (let i = 0; i < s.games.length; i++) list.push({s, i});
+  list.sort((x, y) => x.s.games[x.i].no - y.s.games[y.i].no);
+
+  for (const {s, i} of list) {
+    const g = s.games[i], rs = gamesOf(s.id), w = winnerOf(s.id);
+    const judged = i < rs.length;
+    const nextGame = i === rs.length && !w;
+    const fillScore = nextGame || (judged && i === rs.length - 1 && rs[i].hs == null && !w);
+
+    const tr = document.createElement('tr');
+    if (judged) tr.className = 'past';
+    if (nextGame) tr.className = 'next';
+
+    const home = SEEDS[g.home].team, away = SEEDS[g.away].team;
+    const homeMark = judged ? (rs[i].w === g.home ? ' <span class="adv">胜</span>' : ' <span class="dis">负</span>') : '';
+    const awayMark = judged ? (rs[i].w === g.away ? ' <span class="adv">胜</span>' : ' <span class="dis">负</span>') : '';
+
+    let scoreCell;
+    if (judged && rs[i].hs != null) {
+      const h = rs[i].hs, a = rs[i].as;
+      scoreCell = h > a ? '<b>' + h + '</b>:' + a : h + ':<b>' + a + '</b>';
+    } else if (fillScore) {
+      scoreCell = '<input class="hs" type="number" min="0" max="199" placeholder="主">' +
+                  '<span class="vs">:</span>' +
+                  '<input class="as" type="number" min="0" max="199" placeholder="客">' +
+                  '<button class="mini">记分</button>';
+    } else if (judged) {
+      scoreCell = '已判胜（未录比分）';
+    } else {
+      scoreCell = '<span style="color:#4d6a8a">—</span>';
+    }
+
+    tr.innerHTML = '<td class="n">' + g.no + '</td>' +
+      '<td>' + g.md + ' ' + g.wd + '</td>' +
+      '<td>' + s.zone + '</td>' +
+      '<td>' + home + homeMark + ' <span class="vs">vs</span> ' + away + awayMark + '</td>' +
+      '<td style="color:#7e93ad">' + g.venue + '</td>' +
+      '<td>' + scoreCell + '</td>';
+
+    if (fillScore) {
+      const hs = tr.querySelector('.hs'), as = tr.querySelector('.as');
+      const commit = () => {
+        const a = parseInt(hs.value, 10), b = parseInt(as.value, 10);
+        if (!Number.isFinite(a) || !Number.isFinite(b)) { alert('两边的比分都要填。'); return; }
+        if (a === b) { alert('篮球没有平局，比分不能相等。'); return; }
+        snapshot();
+        const arr = res[s.id] = res[s.id] || [];
+        arr[i] = {w: a > b ? g.home : g.away, hs: a, as: b};
+        arr.length = i + 1;
+        revalidate(); save(); render();
+      };
+      tr.querySelector('button').addEventListener('click', commit);
+      [hs, as].forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') commit(); }));
+    }
+    tb.appendChild(tr);
+  }
+}
+
+/* ---------- 面板 ---------- */
+const $ = s => document.querySelector(s);
+function pct(t) { const n = t.w + t.l; return n ? Math.round(100 * t.w / n) : 0; }
+function diff(t) { return (t.ppg != null && t.papg != null) ? +(t.ppg - t.papg).toFixed(1) : null; }
+
+function showInfo(sid) {
+  const s = S[sid], ps = participants(sid), box = $('#detail');
+  let sched = '';
+  if (s.games.length) {
+    sched = '<table><tr><th>场次</th><th>日期</th><th>主队</th><th>客队</th><th>场馆</th></tr>' +
+      s.games.map((x, i) => '<tr><td class="n">' + (i + 1) + '</td><td>' + x.md + ' ' + x.wd +
+        '</td><td>' + SEEDS[x.home].team + '</td><td>' + SEEDS[x.away].team +
+        '</td><td style="color:#7e93ad">' + x.venue + '</td></tr>').join('') + '</table>';
+  } else {
+    sched = '<p style="color:#8fa6c2">这一轮官方还没排日程（' +
+      (s.bo === 5 ? '五战三胜' : '三战两胜') + '）。</p>';
+  }
+  const roundName = s.round === 'r16' ? '16 进 8' : s.round === 'qf' ? '8 进 4'
+                  : s.round === 'sf' ? '半决赛' : '总决赛';
+  if (!ps[0] || !ps[1]) {
+    box.innerHTML = '<h3>' + roundName + '</h3>' +
+      '<p>这一轮的两方还没定下来（上游没打完），先把前面的比赛点出来。</p>' + sched;
     box.scrollIntoView({behavior: 'smooth', block: 'center'});
     return;
   }
-  const A = SEEDS[a], B = SEEDS[b];
+  const A = SEEDS[ps[0]], B = SEEDS[ps[1]];
   const da = diff(A), db = diff(B);
   const better = (va, vb) => (va > vb ? 'a' : (vb > va ? 'b' : ''));
   const row = (k, va, vb, bt) => {
@@ -461,15 +616,19 @@ function showInfo(mid) {
   }
   rows += row('小组名次', A.group + '组第' + A.rank, B.group + '组第' + B.rank, better(-A.rank, -B.rank));
 
+  const rs = gamesOf(sid);
   const pros = [];
-  if (A.w !== B.w) pros.push('<b>' + (A.w > B.w ? A : B).team + '</b> 多赢 ' + Math.abs(A.w - B.w) + ' 场');
+  if (A.w !== B.w) pros.push('<b>' + (A.w > B.w ? A : B).team + '</b> 小组赛多赢 ' + Math.abs(A.w - B.w) + ' 场');
   if (da !== null && db !== null && da !== db) {
     pros.push('<b>' + (da > db ? A : B).team + '</b> 场均净胜多 ' + Math.abs(da - db).toFixed(1) + ' 分');
   }
-  if (A.rank !== B.rank) pros.push('小组名次 ' + A.group + '组第' + A.rank + ' 对 ' + B.group + '组第' + B.rank);
   if (!pros.length) pros.push('两队小组赛账面几乎持平，这场看临场。');
 
-  box.innerHTML = '<h3>' + A.team + ' vs ' + B.team + '</h3>' +
+  box.innerHTML = '<h3>' + A.team + ' vs ' + B.team +
+    '　<span style="font-size:12px;color:#8fa6c2">' + roundName + ' · ' +
+    (s.bo === 5 ? '五战三胜' : '三战两胜') +
+    (rs.length ? ' · 当前 ' + winsOf(sid, ps[0]) + ':' + winsOf(sid, ps[1]) : '') + '</span></h3>' +
+    sched +
     '<table><tr><th>项目</th><th style="text-align:right">' + A.team + '</th>' +
     '<th style="text-align:right">' + B.team + '</th></tr>' + rows + '</table>' +
     '<p>' + pros.join('；') + '。</p>' +
@@ -478,38 +637,100 @@ function showInfo(mid) {
 }
 
 /* ---------- 按钮 ---------- */
-$('#btnReset').onclick = () => { pick = {}; render(); };
-$('#btnPic').onclick = () => { pick = Object.assign({}, DATA.picture); revalidate(); render(); };
+$('#btnReset').onclick = () => { res = {}; history = []; save(); render(); };
+$('#btnUndo').onclick = () => {
+  if (!history.length) { alert('没有可撤销的操作。'); return; }
+  res = JSON.parse(history.pop()); save(); render();
+};
 
 function strength(t) { const d = diff(t) || 0; return d / 6 + (t.w - t.l) * 0.22; }
-function wpick(a, b) {
-  const p = 1 / (1 + Math.exp(-(strength(SEEDS[a]) - strength(SEEDS[b]))));
-  return Math.random() < p ? a : b;
+function winProb(a, b) {
+  return 1 / (1 + Math.exp(-(strength(SEEDS[a]) - strength(SEEDS[b]))));
 }
-function playOnce(weighted) {
-  const out = {};
-  for (const m of MATCHES) {
-    const resol = k => (SEEDS[k] ? k : (out[SRC[k]] || null));
-    const a = resol(m.a), b = resol(m.b);
+function winnerIn(games, bo) {
+  const n = bo === 5 ? 3 : 2, c = {};
+  for (const g of games) { c[g.w] = (c[g.w] || 0) + 1; if (c[g.w] >= n) return g.w; }
+  return null;
+}
+// 在独立 store 里跑一个系列赛，不碰页面状态
+function playSeries(sid, weighted, store) {
+  const s = S[sid];
+  const pick2 = k => (SEEDS[k] ? k : (store[SRC[k]] ? winnerIn(store[SRC[k]], S[SRC[k]].bo) : null));
+  const a = pick2(s.a), b = pick2(s.b);
+  if (!a || !b) return null;
+  const p = weighted ? winProb(a, b) : 0.5;
+  const n = s.bo === 5 ? 3 : 2;
+  let wa = 0, wb = 0;
+  const games = [];
+  while (wa < n && wb < n) {
+    const w = Math.random() < p ? a : b;
+    games.push({w: w, hs: null, as: null});
+    if (w === a) wa++; else wb++;
+  }
+  return {games: games, winner: wa >= n ? a : b};
+}
+function playAll(weighted) {
+  const store = {};
+  for (const s of SERIES) {
+    const r = playSeries(s.id, weighted, store);
+    if (r) store[s.id] = r.games;
+  }
+  return store;
+}
+
+$('#btnRand').onclick = () => { snapshot(); res = playAll(false); revalidate(); save(); render(); };
+
+$('#btnPlay').onclick = () => {
+  snapshot();
+  const store = {};
+  for (const s of SERIES) {
+    const pick2 = k => (SEEDS[k] ? k : (store[SRC[k]] ? winnerIn(store[SRC[k]], S[SRC[k]].bo) : null));
+    const a = pick2(s.a), b = pick2(s.b);
     if (!a || !b) continue;
-    out[m.id] = weighted ? wpick(a, b) : (Math.random() < 0.5 ? a : b);
+    const better = strength(SEEDS[a]) >= strength(SEEDS[b]) ? a : b;
+    const games = [];
+    for (let i = 0; i < (s.bo === 5 ? 3 : 2); i++) games.push({w: better, hs: null, as: null});
+    store[s.id] = games;
   }
-  return out;
-}
-$('#btnRand').onclick = () => { pick = playOnce(false); render(); };
+  res = store;
+  revalidate(); save(); render();
+  const ch = winnerOf('FIN');
+  $('#detail').innerHTML = '<h3>按实力推演到底</h3>' +
+    '<p>每一轮都判小组赛账面更强的一方，系列赛按 2:0（总决赛 3:0）走完。' +
+    '这不是预测，只是把秤砣压到底看个极端：' +
+    (ch ? '<b>' + SEEDS[ch].team + '</b> 夺冠。' : '') + '</p>';
+};
+
 $('#btnProb').onclick = () => {
-  const N = 2000, cnt = {};
+  const N = 2000, four = {}, fin = {}, champ = {};
   for (let i = 0; i < N; i++) {
-    const c = playOnce(true)['FIN'];
-    if (c) cnt[c] = (cnt[c] || 0) + 1;
+    const store = {};
+    for (const s of SERIES) {
+      const r = playSeries(s.id, true, store);
+      if (!r) continue;
+      store[s.id] = r.games;
+      if (s.round === 'qf') four[r.winner] = (four[r.winner] || 0) + 1;
+      if (s.round === 'sf') fin[r.winner] = (fin[r.winner] || 0) + 1;
+      if (s.round === 'final') champ[r.winner] = (champ[r.winner] || 0) + 1;
+    }
   }
-  const rows = Object.entries(cnt).sort((x, y) => y[1] - x[1])
-    .map(e => '<tr><td>' + e[0] + ' ' + SEEDS[e[0]].team + '</td><td class="n">' +
-              (100 * e[1] / N).toFixed(1) + '%</td></tr>').join('');
+  const keys = Object.keys(SEEDS);
+  const rows = keys.map(k => ({
+    k: k, t: SEEDS[k].team,
+    four: (100 * (four[k] || 0) / N).toFixed(1) + '%',
+    fin: (100 * (fin[k] || 0) / N).toFixed(1) + '%',
+    champ: (100 * (champ[k] || 0) / N).toFixed(1) + '%',
+    c: champ[k] || 0
+  })).sort((x, y) => y.c - x.c || x.t.localeCompare(y.t));
   const box = $('#detail');
-  box.innerHTML = '<h3>按小组赛实力跑 2000 次（夺冠概率）</h3>' +
-    '<table><tr><th>球队</th><th style="text-align:right">夺冠概率</th></tr>' + rows + '</table>' +
-    '<p style="color:#8fa6c2;font-size:12.5px">权重＝小组赛净胜分与胜负差。单败淘汰本来就抖，这只是账面实力的分布，不是预测。</p>';
+  box.innerHTML = '<h3>按实力跑 2000 次（系列赛口径）</h3>' +
+    '<table><tr><th>球队</th><th style="text-align:right">进四强</th>' +
+    '<th style="text-align:right">进决赛</th><th style="text-align:right">夺冠</th></tr>' +
+    rows.map(r => '<tr><td>' + r.t + '</td><td class="n">' + r.four + '</td><td class="n">' +
+      r.fin + '</td><td class="n">' + r.champ + '</td></tr>').join('') + '</table>' +
+    '<p style="color:#8fa6c2;font-size:12.5px">每场胜率＝小组赛净胜分与胜负差推出来的；系列赛按三战两胜（总决赛五战三胜）逐场掷。' +
+    '小组赛差 20 分净胜这种量级，折成单场胜率就是 95% 上下，三战两胜再压一道，分布自然很尖——' +
+    '不是算错了，是账面差距本来就大。三战两胜也会压掉一部分冷门，所以比单场淘汰那版收敛。不是预测。</p>';
   box.scrollIntoView({behavior: 'smooth', block: 'center'});
 };
 
@@ -523,7 +744,8 @@ function fit() {
 
 buildLinks();
 buildBoxes();
-buildInfoRows();
+buildVsRows();
+load();
 render();
 fit();
 window.addEventListener('resize', fit);
