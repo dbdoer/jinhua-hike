@@ -521,7 +521,8 @@ function renderSched() {
     const g = s.games[i], rs = gamesOf(s.id), w = winnerOf(s.id);
     const judged = i < rs.length;
     const nextGame = i === rs.length && !w;
-    const fillScore = nextGame || (judged && i === rs.length - 1 && rs[i].hs == null && !w);
+    // 已判胜但没比分的场次也允许补录（补录后可能改判，下游会自动重算）
+    const fillScore = nextGame || (judged && rs[i].hs == null);
 
     const tr = document.createElement('tr');
     if (judged) tr.className = 'past';
@@ -562,7 +563,6 @@ function renderSched() {
         snapshot();
         const arr = res[s.id] = res[s.id] || [];
         arr[i] = {w: a > b ? g.home : g.away, hs: a, as: b};
-        arr.length = i + 1;
         revalidate(); save(); render();
       };
       tr.querySelector('button').addEventListener('click', commit);
