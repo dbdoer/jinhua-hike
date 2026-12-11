@@ -1,7 +1,7 @@
 {
  "note": "gpx/ 里原始 GPX 文件的字节指纹。任何一项对不上，都意味着「下载原始 GPX」给出去的已经不是上传者导出的那串字节。.gitattributes 里 *.gpx 标了 -text，禁止 git 做行尾转换 —— 别去掉它。用 python tools/check_gpx_manifest.py 校验。",
  "algorithm": "sha256",
- "count": 79,
+ "count": 80,
  "files": [
   {
    "file": "三县第一潭三瀑.gpx",
@@ -534,6 +534,13 @@
    "sha256": "f081d2765bc23a69e8278346c93dd71cb2acd50e10bd66620926774d99a92704",
    "track_id": "79714136",
    "name": "高脊环线260225"
+  },
+  {
+   "file": "鹅毛尖三县第一潭.gpx",
+   "bytes": 235336,
+   "sha256": "1f123eaa8ec13fbb304d62a9a5efb30d645a7f0c08c5086dd3dd75af15eabf73",
+   "track_id": "95042541",
+   "name": "鹅毛尖三县第一潭"
   },
   {
    "file": "麻阳龙潭背260505.gpx",
