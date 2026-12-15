@@ -1,7 +1,7 @@
 {
  "note": "gpx/ 里原始 GPX 文件的字节指纹。任何一项对不上，都意味着「下载原始 GPX」给出去的已经不是上传者导出的那串字节。.gitattributes 里 *.gpx 标了 -text，禁止 git 做行尾转换 —— 别去掉它。用 python tools/check_gpx_manifest.py 校验。",
  "algorithm": "sha256",
- "count": 80,
+ "count": 81,
  "files": [
   {
    "file": "三县第一潭三瀑.gpx",
@@ -247,6 +247,13 @@
    "sha256": "310339ee6b97aeaa1085a1594a287f51dbf17bfe6d8c531c01dbb6354d3d9c7c",
    "track_id": "79714693",
    "name": "尖峰山野路260208"
+  },
+  {
+   "file": "山下鲍婺处古道.gpx",
+   "bytes": 193175,
+   "sha256": "1132f2052eed59cdc9f9a0921d4a962b313ed6dca2de9bb68910ef9e7738ea78",
+   "track_id": "95148125",
+   "name": "山下鲍婺处古道"
   },
   {
    "file": "山后胡大寒尖看雾凇260201.gpx",
