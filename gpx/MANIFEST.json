@@ -1,7 +1,7 @@
 {
  "note": "gpx/ 里原始 GPX 文件的字节指纹。任何一项对不上，都意味着「下载原始 GPX」给出去的已经不是上传者导出的那串字节。.gitattributes 里 *.gpx 标了 -text，禁止 git 做行尾转换 —— 别去掉它。用 python tools/check_gpx_manifest.py 校验。",
  "algorithm": "sha256",
- "count": 81,
+ "count": 83,
  "files": [
   {
    "file": "三县第一潭三瀑.gpx",
@@ -361,6 +361,13 @@
    "name": "浦江大楼瀑布"
   },
   {
+   "file": "浦江美女峰正穿.gpx",
+   "bytes": 40397,
+   "sha256": "463378ffaced8137bd3482c3bd464ae9b1255843f48314a445fa799c221ee951",
+   "track_id": "95564302",
+   "name": "浦江美女峰正穿"
+  },
+  {
    "file": "浦江通济湖260118.gpx",
    "bytes": 69354,
    "sha256": "f1e3808bf8b7bc16d5cc25e43a906746d1acf049e87771aa57c6fe9a01f2ceab",
@@ -380,6 +387,13 @@
    "sha256": "aa02f9ec323a20d883ba970383ce51f0c819ce6185040c5392ca28834229eedf",
    "track_id": "93500054",
    "name": "灶头大盘尖"
+  },
+  {
+   "file": "灶头大盘尖洞殿下.gpx",
+   "bytes": 418105,
+   "sha256": "bf33d20e28ccb98b681b18cfaf4a98055f91358ae8352b56137c5fddc238cca2",
+   "track_id": "95493858",
+   "name": "灶头大盘尖洞殿下"
   },
   {
    "file": "灶头大盘尖经典赏雪线路.gpx",
